@@ -1,0 +1,43 @@
+BAD PASSWORD: The password is shorter than 8 characters
+Ubuntu 26.10, noyau 7.3.0-11-generic
+bureau GNOME ouvert
+## AppImage
+- AppImage : OUVERTE, 15 jeux sur 15 ; fermeture : code 0, rien ne reste ; version 1.0.1, protection unconfined, SANS bac à sable, processus isolés 1, fenêtre WM_CLASS(STRING) = "anijos", "anijos"
+## paquet .deb
+Package: anijos
+Version: 1.0.1
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libgbm1, libasound2t64 | libasound2
+Maintainer: MrChamiks <88534256+MrChamiks@users.noreply.github.com>
+Description: Quinze jeux pour toute la famille
+  Belote, mahjong, dominos, sudoku, puzzle et dix autres jeux, sans internet.
+installation : code 0
+-rwxr-xr-x 1 root root  1047 Jan  1 20:36 /opt/ANIJOS/anijos
+-rwxr-xr-x 1 root root 15216 Jan  1 20:35 /opt/ANIJOS/chrome
+deb
+1
+Exec=/opt/ANIJOS/anijos %U
+Icon=anijos
+StartupWMClass=anijos
+Categories=Game;
+- par défaut : OUVERTE, 15 jeux sur 15 ; fermeture : code 0, rien ne reste ; version 1.0.1, protection anijos (unconfined), avec bac à sable, processus isolés 2, fenêtre WM_CLASS(STRING) = "anijos", "anijos"
+- par le menu (/usr/bin) : OUVERTE, 15 jeux sur 15 ; fermeture : code 0, rien ne reste ; version 1.0.1, protection anijos (unconfined), avec bac à sable, processus isolés 2, fenêtre WM_CLASS(STRING) = "anijos", "anijos"
+- Wayland : OUVERTE, 15 jeux sur 15 ; fermeture : code 0, rien ne reste ; version 1.0.1, protection anijos (unconfined), avec bac à sable, processus isolés 2, fenêtre WM_CLASS:  not found.
+- sans carte graphique : OUVERTE, 15 jeux sur 15 ; fermeture : code 0, rien ne reste ; version 1.0.1, protection anijos (unconfined), avec bac à sable, processus isolés 2, fenêtre WM_CLASS(STRING) = "anijos", "anijos"
+journal du noyau :
+      1 apparmor="STATUS" operation="profile_load" profile="unconfined" name="anijos" pid=6849 comm="apparmor_parser"
+## mise à jour
+owner: MrChamiks
+repo: ANIJOS
+provider: github
+releaseType: release
+updaterCacheDirName: anijos-updater
+- prénom : Mamie
+- mise à jour : disponible 1.0.99 
+- fenêtre du mot de passe : demandée
+- version installée : 1.0.99
+- la boîte s’est rouverte : 8351 /bin/bash /opt/ANIJOS/anijos --ozone-platform=x11 --remote-debugging-port=9400
+8359 /opt/ANIJOS/anijos-programme --ozone-platform=x11 --remote-debugging-port=9400
+- fenêtre : 0x60003d "ANIJOS": ("mutter-x11-frames" "mutter-x11-frames")  1853x1048+67+32  +67+32
+- version affichée : 1.0.99, prénom gardé : Mamie
+## désinstallation : code 0, reste : 
+essai 4f76e67
