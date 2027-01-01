@@ -10,7 +10,7 @@ La Belote, Mahjong, Mot Compte Triple, Rami des Nombres, Dominos, Atelier Puzzle
 2. Lancer le fichier. Windows peut afficher « Windows a protégé votre ordinateur », car l'application n'est pas signée : cliquer sur **Informations complémentaires**, puis **Exécuter quand même**.
 3. ANIJOS s'ouvre tout seul et une icône apparaît sur le bureau.
 
-**Sous Ubuntu, Debian ou Linux Mint**, télécharger `ANIJOS-….deb`, double-cliquer dessus et cliquer sur **Installer**. ANIJOS apparaît dans le menu des applications. L'installation et chaque mise à jour demandent le mot de passe de l'ordinateur.
+**Sous Ubuntu, Debian ou Linux Mint**, télécharger `ANIJOS-….deb`, double-cliquer dessus, cliquer sur **Installer** et confirmer (Ubuntu prévient que le paquet ne vient pas de son propre catalogue). ANIJOS apparaît dans le menu des applications. L'installation et chaque mise à jour demandent le mot de passe de l'ordinateur.
 
 **Sur un autre Linux**, télécharger `ANIJOS-….AppImage`, autoriser son exécution (clic droit, Propriétés, Permissions) et double-cliquer dessus.
 

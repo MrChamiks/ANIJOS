@@ -5,7 +5,7 @@ S=/sortie; export DEBIAN_FRONTEND=noninteractive
 session() { systemd-run -q --user -M mamie@ --pipe --wait -p KillMode=process -p LimitCORE=0 /sortie/node /tests/linux-bureau.cjs "$@"; }
 case "$1" in
 installer)
-  apt-get update > /dev/null; apt-get install -y ubuntu-desktop-minimal language-pack-fr language-pack-gnome-fr file curl x11-utils desktop-file-utils packagekit-tools > /tmp/i.log 2>&1 || tail -5 /tmp/i.log
+  apt-get update > /dev/null; apt-get install -y ubuntu-desktop-minimal language-pack-fr language-pack-gnome-fr file curl x11-utils desktop-file-utils > /tmp/i.log 2>&1 || { tail -5 /tmp/i.log; echo "LE BUREAU NE S'INSTALLE PAS"; exit 1; }
   update-locale LANG=fr_FR.UTF-8 LANGUAGE=fr_FR:fr; useradd -m -s /bin/bash -G sudo mamie; echo 'mamie:bureau' | chpasswd; mkdir -p /home/mamie/.config /home/mamie/Téléchargements; echo yes > /home/mamie/.config/gnome-initial-setup-done; printf '[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=mamie\n' > /etc/gdm3/custom.conf
   cp $S/*.AppImage $S/*.deb /home/mamie/Téléchargements/; chmod +x /home/mamie/Téléchargements/*.AppImage $S/node; chown -R mamie: /home/mamie; systemctl set-default graphical.target > /dev/null 2>&1;;
 bureau)
@@ -22,8 +22,7 @@ maj)
 apres) session apres "$2";;
 double-clic)
   echo "## double-clic sur le .deb"; systemd-run -q --user -M mamie@ --pipe --wait -p KillMode=process bash -c 'echo "ouvert par : $(xdg-mime query default application/vnd.debian.binary-package)"; gio open ~/Téléchargements/*.deb 2>&1 | head -3';;
-installer-comme-le-centre) # le Centre d'applications confie l'installation à PackageKit : même chemin, sans la souris
-  pkcon install-local -y /home/mamie/Téléchargements/*.deb 2>&1 | tail -3; session ouvrir "installée par PackageKit" /opt/ANIJOS/anijos;;
+apres-le-clic) for i in $(seq 1 60); do dpkg -s anijos 2>/dev/null | grep -q 'ok installed' && break; sleep 2; done; echo "installé par le Centre d'applications : $(dpkg-query -W -f '${Status} ${Version}' anijos 2>&1)"; session ouvrir "installée par le Centre d'applications" /opt/ANIJOS/anijos;;
 enlever) pkill -i -u mamie anijos; sleep 2; apt-get remove -y anijos > /tmp/r.log 2>&1; echo "## désinstallation : code $?, reste : $(ls -d /opt/ANIJOS /usr/bin/anijos /etc/apparmor.d/anijos /usr/share/applications/anijos.desktop 2>/dev/null | tr '\n' ' ')";;
 esac
 exit 0

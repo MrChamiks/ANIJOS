@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ubuntu: [noble, resolute, stonking] # 24.04, 26.04, 26.10
+        ubuntu: [resolute, stonking] # 26.04, 26.10 (la 24.04 est celle de la tâche mise-a-jour)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -70,6 +70,9 @@ jobs:
         with:
           name: sortie
           path: sortie
-      - run: bash tests/linux-maj.sh > resultat.txt 2>&1; cat resultat.txt
+      - name: Rien ne manque sur un système dépouillé
+        run: |
+          for i in ubuntu:22.04 ubuntu:24.04 ubuntu:26.04 ubuntu:26.10 debian:13; do (docker run --rm -v "$PWD/sortie:/s" $i bash -c 'apt-get update > /dev/null; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /s/*.deb > /tmp/i 2>&1 || tail -3 /tmp/i; echo "manque : $(ldd /opt/ANIJOS/anijos-programme | grep "not found" | tr "\n" " ")"' 2>&1 | sed "s/^/$i : /" > "/tmp/d-${i//[:\/]/-}") & done; wait; cat /tmp/d-* | tee dependances.txt
+      - run: bash tests/linux-maj.sh > resultat.txt 2>&1; cat dependances.txt >> resultat.txt; cat resultat.txt
       - if: always()
         run: mkdir -p /tmp/r; cp resultat.txt /tmp/r/; bash tests/linux-rendu.sh maj
