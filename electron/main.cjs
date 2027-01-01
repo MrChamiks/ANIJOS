@@ -42,7 +42,7 @@ ipcMain.handle('quitter', () => app.quit());
 function ouvrir() {
   fenetre = new BrowserWindow({
     width: 1360, height: 850, minWidth: 960, minHeight: 620, show: false, backgroundColor: '#5b3620', title: 'ANIJOS',
-    icon: path.join(__dirname, '..', 'electron', 'icone.ico'),
+    icon: path.join(__dirname, process.platform === 'win32' ? 'icone.ico' : 'icone.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: true }
   });
   fenetre.removeMenu();

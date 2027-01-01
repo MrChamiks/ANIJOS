@@ -77,6 +77,20 @@
       "owner": "MrChamiks",
       "repo": "ANIJOS",
       "releaseType": "release"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icone.png",
+      "category": "Game",
+      "synopsis": "La boîte à jeux de la famille",
+      "artifactName": "ANIJOS-${version}.${ext}"
     }
   }
 }

@@ -1,6 +1,6 @@
 # ANIJOS
 
-La boîte à jeux de la famille : dix jeux dans une seule application Windows, en français, sans publicité et sans compte.
+La boîte à jeux de la famille : dix jeux dans une seule application pour Windows et Linux, en français, sans publicité et sans compte.
 
 La Belote, Mahjong, Mot Compte Triple, Rami des Nombres, Dominos, Atelier Puzzle, La France à la Carte, Black Jack, Pluie de Blocs, Casse-Briques.
 
@@ -9,6 +9,8 @@ La Belote, Mahjong, Mot Compte Triple, Rami des Nombres, Dominos, Atelier Puzzle
 1. Ouvrir la [dernière version](https://github.com/MrChamiks/ANIJOS/releases/latest) et télécharger `ANIJOS-Installation-….exe`.
 2. Lancer le fichier. Windows peut afficher « Windows a protégé votre ordinateur », car l'application n'est pas signée : cliquer sur **Informations complémentaires**, puis **Exécuter quand même**.
 3. ANIJOS s'ouvre tout seul et une icône apparaît sur le bureau.
+
+**Sous Linux**, télécharger `ANIJOS-….AppImage`, autoriser son exécution (clic droit, Propriétés, Permissions) et double-cliquer dessus.
 
 Ensuite, quand une nouvelle version existe, ANIJOS le signale et l'installe en un clic.
 
@@ -35,7 +37,7 @@ GitHub fabrique l'installateur et le met en ligne. Les ordinateurs de la famille
 | `npm start` | ouvre l'application |
 | `npm test` | vérifie les règles (rami, lettres) |
 | `npm run parties` | joue chaque jeu à la souris dans l'application |
-| `npm run installateur` | fabrique l'installateur dans `dist/` |
+| `npm run installateur` | fabrique l'installateur Windows dans `dist/` |
 
 Chaque jeu est un dossier de `app/jeux/`. La boîte est dans `app/boite.js`, et la fenêtre et les mises à jour sont dans `electron/main.cjs`.
 

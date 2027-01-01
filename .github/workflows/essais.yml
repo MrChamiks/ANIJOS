@@ -1,0 +1,55 @@
+# À chaque envoi : vérifie les règles, puis joue des parties dans l'application, sous Linux et sous Windows.
+name: Essais
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: essais-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  jouer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Jouer les parties
+        env:
+          ANIJOS_FENETRES: 2
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then ANIJOS_OPTIONS="--no-sandbox" xvfb-run -a -s "-screen 0 1600x900x24" npm run parties; else npm run parties; fi
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-${{ matrix.os }}
+          path: .cache/parties/*/vues
+          include-hidden-files: true
+          retention-days: 5
+  appimage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx electron-builder --linux --publish never
+      - name: L'AppImage démarre toute seule
+        run: bash tests/appimage.sh dist/*.AppImage
