@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mahjong</title>
+<link rel="stylesheet" href="../../commun/kit.css">
+<style>
+:root{--fond:#0d6a52;--fond2:#053327;--barre:#06342a}
+#jeu{display:grid;grid-template-columns:8.5rem 1fr 8.5rem;grid-template-rows:auto 1fr;justify-items:center}
+#reserve{grid-column:1/-1;margin:1.1vh 0 .4vh;display:flex;gap:6px;padding:8px;border-radius:16px;background:linear-gradient(#8a4f24,#5f3213);box-shadow:0 5px 14px #0007,inset 0 1px 0 #d59a63;position:relative;z-index:1}
+#reserve .place{border-radius:10px;background:#3b1c0b;box-shadow:inset 0 3px 8px #000b;display:grid;place-items:center;color:#f3c98e}
+#reserve .place.cadenas{background:#744019;box-shadow:0 2px 0 #3b1c0b;cursor:pointer;flex-direction:column;min-height:0;font-size:.95rem;gap:.1em;align-content:center}
+#reserve .place.cadenas:hover{filter:brightness(1.2)}
+.classique #reserve{visibility:hidden;height:0;padding:0;margin:.6vh 0}
+#plateau{grid-column:2;width:100%;height:100%;position:relative;min-height:0}
+#tuiles{position:absolute;inset:0;z-index:2;pointer-events:none}
+.t{position:absolute;left:0;top:0;width:var(--l);height:var(--h);min-height:0;border-radius:calc(var(--l)*.13);pointer-events:auto;background:linear-gradient(145deg,#fffef9,#f3e9d4);box-shadow:inset 0 0 0 1px #fff,1px 1px 0 #d9822b,2px 2px 0 #e4903a,3px 3px 0 #e4903a,4px 4px 0 #dd8731,5px 5px 0 #cf7a26,6px 6px 0 #a95d16,10px 12px 12px #0009;transition:transform .26s cubic-bezier(.3,.9,.4,1),opacity .2s;color:#15252d}
+.t svg{width:82%;height:86%;overflow:visible;pointer-events:none}
+.t.bloquee{cursor:default}
+.t.bloquee::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#4b38268c;mix-blend-mode:multiply}
+.t:not(.bloquee):hover{filter:brightness(1.05)}
+.t.choisie{box-shadow:inset 0 0 0 4px #2b9e6d,1px 1px 0 #d9822b,3px 3px 0 #e4903a,6px 6px 0 #a95d16,0 0 0 5px #8ff0c0,10px 12px 16px #0009}
+.t.conseil{animation:bat .7s ease-in-out infinite alternate}
+@keyframes bat{to{box-shadow:inset 0 0 0 3px #ffb300,3px 3px 0 #e4903a,6px 6px 0 #a95d16,0 0 0 7px #ffd257,0 0 34px 10px #ffd257}}
+.t.part{opacity:0;pointer-events:none}
+.t.non{animation:non .25s}
+@keyframes non{25%{translate:-5px}75%{translate:5px}}
+#outils{grid-column:3;align-self:center;display:flex;flex-direction:column;gap:1.5rem;z-index:3}
+#outils button{width:5.4rem;height:5.4rem;border-radius:50%;background:radial-gradient(circle at 40% 32%,#8a5128,#56290d);border:3px solid #c98a4a;color:#ffe9c4;position:relative;box-shadow:0 5px 12px #0007;flex-direction:column;gap:0;font-size:.86rem}
+#outils button:hover:enabled{filter:brightness(1.15)}
+#outils button i{position:absolute;right:-.35rem;top:-.35rem;min-width:1.9rem;height:1.9rem;border-radius:99px;background:#c62a22;color:#fff;font:700 1.05rem/1.9rem DM;box-shadow:0 0 0 2px #0b4a39}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div id="reserve" aria-label="Réserve"></div><div id="plateau"></div><div id="outils"></div><div id="tuiles"></div></main>
+<script src="../../commun/icones.js"></script><script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="jeu.js"></script></body></html>

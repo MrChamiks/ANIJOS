@@ -1,0 +1,82 @@
+{
+  "name": "anijos",
+  "productName": "ANIJOS",
+  "version": "1.0.0",
+  "description": "ANIJOS, la boîte à jeux de la famille",
+  "author": "MrChamiks",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrChamiks/ANIJOS.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "node outils/serveur.cjs",
+    "test": "node --test \"tests/*.test.cjs\"",
+    "installateur": "electron-builder --win --publish never",
+    "parties": "node tests/lancer.cjs",
+    "publier": "node outils/publier.cjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@iconify-json/game-icons": "^1.2.4",
+    "an-array-of-french-words": "^2.0.0",
+    "dictionary-fr": "^3.0.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "fr.mrchamiks.anijos",
+    "productName": "ANIJOS",
+    "copyright": "MrChamiks",
+    "directories": {
+      "output": "dist",
+      "buildResources": "electron"
+    },
+    "files": [
+      "app/**",
+      "electron/**",
+      "LICENCES.md",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "fr"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icone.ico",
+      "artifactName": "ANIJOS-Installation-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "ANIJOS",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "language": "1036"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "MrChamiks",
+      "repo": "ANIJOS",
+      "releaseType": "release"
+    }
+  }
+}

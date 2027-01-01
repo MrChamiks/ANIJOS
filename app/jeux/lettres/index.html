@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mot Compte Triple</title>
+<link rel="stylesheet" href="../../commun/kit.css"><link rel="stylesheet" href="../../commun/table.css">
+<style>
+:root{--fond:#567327;--fond2:#223010;--barre:#1e2b0e;--c:min(calc((100vh - var(--haut) - 3.400rem)/15),calc((100vw - 31rem)/15))}
+#jeu{display:flex;justify-content:center;align-items:center;gap:1.800rem;padding:0 1.200rem}
+#jeu>*{position:relative;z-index:1}
+#cadre{padding:12px;border-radius:14px;background:linear-gradient(145deg,#a86c39,#6b3c19);box-shadow:0 12px 36px #0009,inset 0 2px 0 #e0a671}
+#plateau{display:grid;grid-template-columns:repeat(15,var(--c));grid-template-rows:repeat(15,var(--c));gap:0;background:#dfe6cf;border-radius:4px;overflow:hidden}
+.ca{box-shadow:inset 0 0 0 1px #ffffffb0;display:grid;place-items:center;position:relative;font:700 calc(var(--c)*.2)/1.08 DM;text-align:center;color:#2b3a18;min-height:0;border-radius:0;background:#cfdab9;padding:0}
+.ca.p1{background:#a9d3ea;color:#17516f}.ca.p2{background:#3b82c4;color:#fff}.ca.p3{background:#f3b6b5;color:#7c1f27}.ca.p4{background:#cf3539;color:#fff}
+.ca.cible{box-shadow:inset 0 0 0 4px #ffb300}
+.ca.curseur{background:#fff3b0;box-shadow:inset 0 0 0 3px #e08a00}
+.ca.curseur::after{content:"→";font-size:calc(var(--c)*.6);color:#b36b00}.ca.curseur.bas::after{content:"↓"}.ca.curseur>*{display:none}
+.le{width:calc(var(--c) - 3px);height:calc(var(--c) - 3px);min-height:0;border-radius:calc(var(--c)*.14);background:linear-gradient(145deg,#fdedc8,#e5bf80);color:#2c1a0c;font:700 calc(var(--c)*.6)/1 DM;box-shadow:inset 0 1px 0 #fff8e2,0 2px 0 #a8743a,0 3px 4px #0005;position:relative;touch-action:none;display:grid;place-items:center;padding-right:.1em}
+.le small{position:absolute;right:8%;bottom:6%;font-size:calc(var(--c)*.24);font-weight:700}
+.le.joker{color:#b3262c}
+.le.neuve{box-shadow:inset 0 0 0 2.500px #e08a00,0 2px 0 #a8743a,0 3px 4px #0005}
+.le.fraiche{animation:frais 3s ease-out}
+@keyframes frais{0%,65%{background:#c8f5d9}}
+.le.ombre{opacity:.25}
+.le.choisie{translate:0 -10%;box-shadow:inset 0 0 0 4px #1b9a68,0 8px 10px #0008}
+#etiquette{position:absolute;z-index:5;background:#1e2b0e;color:#fff;font-weight:700;border-radius:99px;padding:.15em .6em;font-size:1rem;pointer-events:none;box-shadow:0 3px 9px #0007}
+#cote{width:27rem;display:flex;flex-direction:column;gap:1rem;max-height:100%}
+#scores{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#scores .joueur{min-width:0;padding-right:.8rem;border-radius:18px;padding:.4rem .9rem .4rem .45rem}
+#scores .joueur span{min-width:0;flex:1}
+#scores .joueur em{font:700 1.700rem var(--serif);color:var(--or)}
+#coups{background:#00000038;border-radius:16px;padding:.7rem 1rem;height:8.600rem;overflow:hidden;font-size:1.05rem;line-height:1.500;display:flex;flex-direction:column;justify-content:flex-end}
+#coups div{display:flex;justify-content:space-between;gap:1rem;white-space:nowrap}#coups div span:first-child{overflow:hidden;text-overflow:ellipsis}#coups b{color:#fff}#coups div:last-child{font-size:1.200rem}
+#chevalet{--c:min(3.450rem,7.600vh);display:flex;justify-content:center;gap:5px;padding:.9rem .6rem 1.100rem;min-height:calc(var(--c) + 2rem)}
+#gestes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+#gestes .btn{padding:0 .3em;font-size:1rem}
+#gestes .grand{grid-column:1/-1;min-height:62px;font-size:1.300rem}
+.alphabet{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;margin-top:1rem;--c:3.300rem}
+.alphabet .le{width:100%;height:3.300rem}
+dialog .rang{--c:3.400rem;display:flex;gap:.4rem;justify-content:center;margin:1rem 0}
+#bulles{left:62%;right:1rem}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div id="cadre"><div id="plateau" aria-label="Plateau"></div><div id="etiquette" hidden></div></div><div id="cote"><div id="scores"></div><div id="coups" aria-label="Derniers mots"></div><div id="chevalet" class="chevalet" aria-label="Vos lettres"></div><div id="gestes"></div></div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>

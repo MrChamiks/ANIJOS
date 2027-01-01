@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<title>ANIJOS</title>
+<link rel="stylesheet" href="commun/kit.css">
+<link rel="stylesheet" href="boite.css">
+</head>
+<body>
+<div id="boite">
+  <header>
+    <div id="logo"></div>
+    <div id="onglets" role="tablist">
+      <button role="tab" data-vue="tous">Tous les jeux</button>
+      <button role="tab" data-vue="favoris">Mes favoris</button>
+    </div>
+    <button id="profil" aria-haspopup="dialog" aria-label="Ouvrir mon profil"></button>
+  </header>
+  <main id="cases"></main>
+</div>
+<div id="annonce" role="status"></div>
+<div id="voile"></div>
+<aside id="tiroir" aria-label="Mon profil" inert></aside>
+<div id="scene" hidden></div>
+<div id="recompense" role="status"></div>
+<script src="commun/icones.js"></script>
+<script src="commun/silhouette.js"></script>
+<script src="commun/pieces.js"></script>
+<script src="commun/pont.js"></script>
+<script src="commun/kit.js"></script>
+<script src="boite.js"></script>
+</body>
+</html>

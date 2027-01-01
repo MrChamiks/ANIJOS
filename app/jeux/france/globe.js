@@ -1,0 +1,42 @@
+'use strict';
+/* Vue à 360° : on se tient au centre d'une sphère sur laquelle la photo est tendue.
+   Caps en degrés (0 = nord, 90 = est). Le centre de la photo regarde vers « cap ».
+   inclinaison : [tangage, roulis] de l'appareil au moment de la prise ; on s'en sert pour remettre l'horizon droit. */
+const RAD = Math.PI / 180, HAUTEUR = 2.3, borne = (v, a, b) => Math.max(a, Math.min(b, v)), ecart = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
+class Globe {
+  constructor(parent, { aller, bouge }) {
+    const c = this.c = document.createElement('canvas'); parent.append(c); const g = this.g = c.getContext('webgl', { antialias: false }); Object.assign(this, { lacet: 0, pente: -.06, champ: 1.45, cap: 0, inclinaison: [0, 0], bouge, aller, fini: false, tour: 0, sorties: [], elan: 0 }); if (!g) throw new Error('webgl');
+    this.s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.s.setAttribute('class', 'sol'); parent.append(this.s);
+    const sh = (t, s) => { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); return x; }, p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+    g.attachShader(p, sh(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D t;uniform float y,p,f,r;uniform vec2 i;const float PI=3.14159265;void main(){float k=tan(f*.5);vec3 d=normalize(vec3(v.x*k,v.y*k/r,1.));float c=cos(p),s=sin(p);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);c=cos(y);s=sin(y);d=vec3(d.x*c+d.z*s,d.y,d.z*c-d.x*s);c=cos(i.x);s=sin(i.x);d=vec3(d.x,d.y*c-d.z*s,d.y*s+d.z*c);c=cos(i.y);s=sin(i.y);d=vec3(d.x*c-d.y*s,d.x*s+d.y*c,d.z);float l=atan(d.x,d.z),b=asin(clamp(d.y,-1.,1.));gl_FragColor=texture2D(t,vec2(fract(l/(2.*PI)+.5),.5-b/PI));}'));
+    g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); g.useProgram(p); const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); this.u = Object.fromEntries(['y', 'p', 'f', 'r', 'i'].map(n => [n, g.getUniformLocation(p, n)])); g.bindTexture(g.TEXTURE_2D, g.createTexture()); for (const [k, x] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, x);
+    c.onpointerdown = e => { if (e.button) return; c.setPointerCapture(e.pointerId); this.pris = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, loin: false }; this.elan = 0; };
+    c.onpointermove = e => { const P = this.pris; if (!P) return this.viser(e.offsetX, e.offsetY); if (!P.loin && Math.hypot(e.clientX - P.x0, e.clientY - P.y0) < 6) return; P.loin = true; this.vise = null; const k = this.champ / c.clientWidth, dx = (e.clientX - P.x) * k; this.lacet -= dx; this.elan = -dx; this.pente = borne(this.pente + (e.clientY - P.y) * k, -1.3, 1.3); P.x = e.clientX; P.y = e.clientY; this.peindre(); };
+    c.onpointerup = e => { const P = this.pris; this.pris = null; if (!P) return; if (P.loin) return this.glisser(); const d = this.direction(e.offsetX, e.offsetY), f = this.sortieSous(e.offsetX, e.offsetY); this.aller(f ? f.cap : d.cap, f ? 13 : d.dist); };
+    c.onpointercancel = () => { this.pris = null; }; c.onpointerleave = () => { if (this.vise) { this.vise = null; this.peindre(); } };
+    c.onwheel = e => { e.preventDefault(); this.champ = borne(this.champ * (e.deltaY > 0 ? 1.12 : .89), .45, 1.9); this.peindre(); }; this.obs = new ResizeObserver(() => this.peindre()); this.obs.observe(c);
+  }
+  get regard() { return this.cap + this.lacet / RAD; }
+  set regard(v) { this.lacet = ecart(v, this.cap) * RAD; }
+  /** Point de l'écran → cap et distance du point visé au sol (en mètres). */
+  direction(px, py) { const w = this.c.clientWidth, h = this.c.clientHeight, k = Math.tan(this.champ / 2), x = (px / w * 2 - 1) * k, y = (1 - py / h * 2) * k * h / w, c = Math.cos(this.pente), s = Math.sin(this.pente), Y = y * c + s, Z = c - y * s, b = Math.atan2(Y, Math.hypot(x, Z)); return { cap: this.regard + Math.atan2(x, Z) / RAD, dist: b < -.05 ? borne(HAUTEUR / Math.tan(-b), 4, 45) : 30, sol: b < -.05 }; }
+  /** Point du sol (cap, distance) → écran, ou null s'il est derrière nous. */
+  ecran(cap, dist) { const l = (cap - this.regard) * RAD, X = Math.sin(l) * dist, Z = Math.cos(l) * dist, c = Math.cos(this.pente), s = Math.sin(this.pente), y = -HAUTEUR * c - Z * s, z = -HAUTEUR * s + Z * c, w = this.c.clientWidth, h = this.c.clientHeight, k = Math.tan(this.champ / 2); if (z < .35) return null; return [(X / z / k + 1) / 2 * w, (1 - y / z * w / h / k) / 2 * h]; }
+  /** Figure dessinée à plat sur le sol, autour d'un point : pts = [à droite, devant] en mètres. */
+  auSol(cap, dist, pts) { const a = cap * RAD, e0 = Math.sin(a) * dist, n0 = Math.cos(a) * dist, S = []; for (const [dr, dv] of pts) { const e = e0 + Math.sin(a) * dv + Math.cos(a) * dr, n = n0 + Math.cos(a) * dv - Math.sin(a) * dr, p = this.ecran(Math.atan2(e, n) / RAD, Math.hypot(e, n)); if (!p) return ''; S.push(p.map(v => v.toFixed(1)).join(' ')); } return 'M' + S.join('L') + 'Z'; }
+  sortieSous(px, py) { let m = null; for (const s of this.sorties) { const p = this.ecran(s.cap, s.ecr); if (!p) continue; const d = Math.hypot(p[0] - px, (p[1] - py) * 1.5); if (d < 58 && (!m || d < m.d)) m = { ...s, d }; } return m; }
+  viser(px, py) { const d = this.direction(px, py), f = this.sortieSous(px, py); this.vise = f ? { f } : d.sol ? d : null; this.c.style.cursor = f || d.sol ? 'pointer' : 'grab'; this.peindre(); }
+  dessinerSol() {
+    const fl = [[-.62, -.5], [0, .42], [.62, -.5], [.62, -.02], [0, .9], [-.62, -.02]], rond = Array.from({ length: 28 }, (_, i) => [Math.cos(i / 14 * Math.PI) * .75, Math.sin(i / 14 * Math.PI) * .75]); let t = '';
+    for (const s of this.sorties) { const a = this.vise?.f?.cap === s.cap, d = this.auSol(s.cap, s.ecr, fl.map(([x, y]) => [x * (a ? 1.25 : 1), y * (a ? 1.25 : 1)])); if (d) t += `<path d="${d}" fill="${a ? '#ffda8b' : '#ffffffd9'}" stroke="#0b1c28b0" stroke-width="2" stroke-linejoin="round"/>`; }
+    const v = this.vise; if (v && !v.f) { const d = this.auSol(v.cap, v.dist, rond); if (d) t += `<path d="${d}" fill="#ffffff40" stroke="#fff" stroke-width="3"/>`; } this.s.innerHTML = t;
+  }
+  glisser() { if (!this.elan || this.pris || this.fini) return; this.lacet += this.elan; this.elan *= .92; if (Math.abs(this.elan) < .0004) this.elan = 0; this.peindre(); requestAnimationFrame(() => this.glisser()); }
+  /** Affiche une photo (Blob), sauf si une autre a été demandée entre-temps. */
+  async image(blob, tour, avant) { const max = Math.min(8192, this.g.getParameter(this.g.MAX_TEXTURE_SIZE)); let b = await createImageBitmap(await blob); if (b.width > max) { const n = await createImageBitmap(b, { resizeWidth: max, resizeHeight: Math.round(b.height * max / b.width), resizeQuality: 'medium' }); b.close(); b = n; } if (this.fini || tour !== this.tour) { b.close(); return false; } avant?.(); this.g.texImage2D(this.g.TEXTURE_2D, 0, this.g.RGB, this.g.RGB, this.g.UNSIGNED_BYTE, b); b.close(); this.pret = true; this.peindre(); return true; }
+  /** Petit élan vers l'avant pendant qu'on change de photo. */
+  elancer(cap) { const t0 = performance.now(), f0 = this.champ, dir = Math.abs(ecart(cap, this.regard)) < 90 ? 1 : -1; this.anim = { f0 }; const pas = t => { if (!this.anim || this.fini) return; this.champ = f0 * (1 - dir * .2 * Math.min(1, (t - t0) / 420)); this.peindre(); requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
+  arriver() { if (this.anim) { this.champ = this.anim.f0; this.anim = null; } }
+  peindre() { if (!this.pret || this.fini) return; const { c, g, u } = this, d = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (!w || !h) return; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } g.viewport(0, 0, w, h); g.uniform1f(u.y, this.lacet); g.uniform1f(u.p, this.pente); g.uniform1f(u.f, this.champ); g.uniform1f(u.r, w / h); g.uniform2f(u.i, this.inclinaison[0] * RAD, this.inclinaison[1] * RAD); g.drawArrays(g.TRIANGLES, 0, 3); this.dessinerSol(); this.bouge?.(this.regard); }
+  fermer() { this.fini = true; this.obs.disconnect(); this.g.getExtension('WEBGL_lose_context')?.loseContext(); this.c.remove(); this.s.remove(); }
+}

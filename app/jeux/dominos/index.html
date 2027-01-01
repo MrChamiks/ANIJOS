@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dominos</title>
+<link rel="stylesheet" href="../../commun/kit.css"><link rel="stylesheet" href="../../commun/table.css">
+<style>
+:root{--fond:#a04a30;--fond2:#4a1a0e;--barre:#3d160c}
+#jeu{display:flex;flex-direction:column}
+#table{flex:1;min-height:0;position:relative;z-index:1;margin:.6rem 1.400rem}
+#chaine{position:absolute;left:50%;top:50%;transition:transform .35s}
+.do{position:absolute;width:calc(var(--u)*2);height:var(--u);transform-origin:center;min-height:0}
+.do svg,.md svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 2px #0007)}
+.do.neuf svg{animation:pose .3s ease-out}
+@keyframes pose{from{transform:scale(1.5);opacity:0}}
+.but{position:absolute;width:calc(var(--u)*2);height:var(--u);border:4px dashed #ffe2a0;border-radius:calc(var(--u)*.18);background:#ffda8b47;min-height:0;animation:bat .7s infinite alternate}
+@keyframes bat{to{background:#ffda8b99}}
+#bas{display:flex;align-items:stretch;gap:1rem;padding:0 1.400rem 1.1rem;position:relative;z-index:2}
+#main{flex:1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.6rem .7rem;min-height:calc(var(--m)*2 + 1.800rem);padding:.8rem}
+.md{width:var(--m);height:calc(var(--m)*2);min-height:0;transition:translate .15s,opacity .15s;touch-action:none}
+.md.joue:hover{translate:0 -10%}
+.md.choisi{translate:0 -14%}
+.md.choisi svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 7px #8ff0c0) drop-shadow(0 8px 6px #0008)}
+.md.non{opacity:.5}
+.md.ombre{opacity:.2}
+#gestes{width:17rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+#gestes .btn{min-height:60px;font-size:1.2rem}
+#etat{text-align:center;font-size:1.05rem;color:#ffe2c9}
+.dos{display:flex;gap:3px;margin-left:.3rem}
+.dos i{width:.62rem;height:1.25rem;border-radius:3px;background:linear-gradient(#fffdf3,#dccfae);box-shadow:0 1px 2px #0008}
+#bulles{bottom:26vh}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div class="joueurs" id="joueurs"></div><div id="table"><div id="chaine"></div></div><div id="bas"><div id="main" class="chevalet" aria-label="Vos dominos"></div><div id="gestes"></div></div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="jeu.js"></script></body></html>

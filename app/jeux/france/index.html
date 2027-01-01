@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La France à la Carte</title>
+<link rel="stylesheet" href="../../commun/kit.css">
+<style>
+:root{--fond:#2c7fac;--fond2:#0e3550;--barre:#0d2f47}
+#jeu{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#7fb4d1}
+#jeu.seule{grid-template-columns:1fr}
+#jeu.seule #vue{display:none}
+#vue{position:relative;background:#0b1c28;overflow:hidden;min-width:0;min-height:0}
+#vue canvas,#vue img{position:absolute;inset:0;width:100%;height:100%}
+#vue img{object-fit:contain}
+#vue .flou{object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+#vue canvas{cursor:grab;touch-action:none}#vue canvas:active{cursor:grabbing}
+#vue .sol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 3px #0008)}
+#vue .credit{position:absolute;left:0;bottom:0;background:#000a;color:#fff;font-size:.85rem;padding:.25em .8em;border-radius:0 10px 0 0;z-index:3}
+#vue .pas .btn{white-space:nowrap}
+#vue .pas{position:absolute;left:50%;bottom:1.600rem;transform:translateX(-50%);display:flex;gap:.7rem;z-index:3}
+#vue .pas .btn:not(.or){background:#0b1c28c9}
+#boussole{position:absolute;right:1rem;top:1rem;width:4rem;height:4rem;z-index:3;background:#0b1c28c9;border-radius:50%}
+#attente{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;font-size:1.25rem;font-weight:700;background:#0b1c28;z-index:2;text-align:center}
+#attente i{width:3rem;height:3rem;border-radius:50%;border:5px solid #ffffff44;border-top-color:var(--or);animation:tourne 1s linear infinite}
+@keyframes tourne{to{transform:rotate(1turn)}}
+#carte{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;box-shadow:-5px 0 18px #0006;z-index:2}
+#toile{flex:1;min-height:0;width:100%;display:block;cursor:crosshair;touch-action:none;background:linear-gradient(#8cc4e2,#6aa9cc)}
+.dep{fill:#f6ecce;stroke:#c4b184;stroke-width:1;vector-effect:non-scaling-stroke}
+.reg{fill:none;stroke:#8d7646;stroke-width:1.800;vector-effect:non-scaling-stroke;pointer-events:none}
+.chercher .dep{cursor:pointer}.chercher .dep:hover{fill:#ffe29a}
+.dep.bon{fill:#6cc48d!important}.dep.faux{fill:#e88076!important}
+.ville{font-family:DM;font-weight:700;fill:#3b3322;paint-order:stroke;stroke:#fff8e4;pointer-events:none}
+#zoom{position:absolute;right:.8rem;top:.8rem;display:flex;flex-direction:column;gap:.4rem}
+#zoom button{width:48px;height:48px;border-radius:12px;background:#fff8e4;color:#22302c;box-shadow:0 2px 6px #0006}
+#pied{background:#0d2f47;padding:.8rem 1rem;display:flex;align-items:center;justify-content:center;gap:1rem;min-height:5.200rem;text-align:center;font-size:1.1rem}
+#pied .btn{min-width:13rem}
+#pied b{font:700 1.450rem var(--serif);color:var(--or)}
+#question{position:absolute;left:50%;top:1rem;transform:translateX(-50%);background:#fffcf2;color:#22302c;border-radius:16px;padding:.5rem 1.600rem .6rem;text-align:center;box-shadow:0 8px 26px #0007;z-index:4;font-size:1.05rem;white-space:nowrap}
+#question b{display:block;font:700 2rem/1.15 var(--serif)}
+#bulles{bottom:16vh}
+</style></head>
+<body><header id="barre"></header><main id="jeu"><div id="vue"></div><div id="carte"><svg id="toile" aria-label="Carte de France"><g id="monde"><g id="deps"></g><g id="regs"></g><g id="noms"></g><g id="marques"></g></g></svg><div id="zoom"><button data-z="1" aria-label="Agrandir la carte"></button><button data-z="-1" aria-label="Réduire la carte"></button></div><div id="question" hidden></div><div id="pied"></div></div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="carte.js"></script><script src="lieux.js"></script><script src="globe.js"></script><script src="jeu.js"></script></body></html>

@@ -1,0 +1,42 @@
+# ANIJOS
+
+La boîte à jeux de la famille : dix jeux dans une seule application Windows, en français, sans publicité et sans compte.
+
+La Belote, Mahjong, Mot Compte Triple, Rami des Nombres, Dominos, Atelier Puzzle, La France à la Carte, Black Jack, Pluie de Blocs, Casse-Briques.
+
+## Installer
+
+1. Ouvrir la [dernière version](https://github.com/MrChamiks/ANIJOS/releases/latest) et télécharger `ANIJOS-Installation-….exe`.
+2. Lancer le fichier. Windows peut afficher « Windows a protégé votre ordinateur », car l'application n'est pas signée : cliquer sur **Informations complémentaires**, puis **Exécuter quand même**.
+3. ANIJOS s'ouvre tout seul et une icône apparaît sur le bureau.
+
+Ensuite, quand une nouvelle version existe, ANIJOS le signale et l'installe en un clic.
+
+## Sans internet
+
+Tout fonctionne hors ligne, sauf les vues de rue et les photos de lieux de « La France à la Carte », la photo au hasard de l'Atelier Puzzle et les mises à jour. Sans connexion, ces choix sont grisés.
+
+Le profil, les parties et les photos restent sur l'ordinateur. Rien n'est envoyé.
+
+## Publier une mise à jour
+
+1. Modifier les jeux.
+2. Ajouter un paragraphe dans `NOUVEAUTES.md`, par exemple `## 1.0.1`. C'est le texte affiché dans ANIJOS.
+3. Lancer `node outils/publier.cjs 1.0.1`.
+
+GitHub fabrique l'installateur et le met en ligne. Les ordinateurs de la famille le proposent à l'ouverture suivante.
+
+## Travailler sur les jeux
+
+| Commande | Effet |
+| --- | --- |
+| `npm install` | récupère les outils dans le dossier du projet |
+| `npm run dev` | ouvre la boîte sur http://localhost:5250 |
+| `npm start` | ouvre l'application |
+| `npm test` | vérifie les règles (rami, lettres) |
+| `npm run parties` | joue chaque jeu à la souris dans l'application |
+| `npm run installateur` | fabrique l'installateur dans `dist/` |
+
+Chaque jeu est un dossier de `app/jeux/`. La boîte est dans `app/boite.js`, et la fenêtre et les mises à jour sont dans `electron/main.cjs`.
+
+Les images, polices et dictionnaires ont leurs propres licences : voir [LICENCES.md](LICENCES.md).

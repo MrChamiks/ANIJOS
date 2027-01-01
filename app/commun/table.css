@@ -1,0 +1,9 @@
+/* Joueurs autour de la table (Rami, Dominos, Mot Compte Triple) */
+.joueurs{display:flex;justify-content:center;gap:1rem;padding:.7rem 1rem .3rem;position:relative;z-index:2;flex:none}
+.joueur{display:flex;align-items:center;gap:.8rem;background:#0000003d;border-radius:999px;padding:.35rem 1.3rem .35rem .4rem;position:relative;transition:background .2s,box-shadow .2s;min-width:13rem}
+.joueur.actif{background:#00000066;box-shadow:0 0 0 3px var(--or)}
+.joueur b{display:block;font-size:1.1rem;line-height:1.15}
+.joueur small{font-size:.98rem;color:#ffdf9c;white-space:nowrap}
+.joueur .bulle{position:absolute;left:3.400rem;top:calc(100% + .3rem);background:#fff8e4;color:#22302c;font-weight:700;border-radius:12px;padding:.35em .8em;white-space:nowrap;box-shadow:0 5px 16px #0007;animation:monte .2s;z-index:6;pointer-events:none}
+.joueur .bulle::before{content:"";position:absolute;left:1.1rem;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#fff8e4}
+.chevalet{position:relative;z-index:2;flex:none;background:linear-gradient(#b3743f,#7c471f 55%,#5d3212);border-radius:16px;box-shadow:0 -2px 0 #e0a36c88 inset,0 8px 24px #0008,inset 0 2px 0 #e9b27d}
