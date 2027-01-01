@@ -91,6 +91,9 @@
       "category": "Game",
       "synopsis": "La boîte à jeux de la famille",
       "artifactName": "ANIJOS-${version}.${ext}"
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
     }
   }
 }

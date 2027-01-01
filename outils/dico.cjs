@@ -30,14 +30,18 @@ function dicollecte() {
   }
   return sortie;
 }
-const liste = new Set(DEUX);
-for (const m of [...require('an-array-of-french-words'), ...dicollecte()]) {
-  const p = plat(m); if (bon(p) && p.length > 2 && (/[aeiouy]/.test(p) || SANS_VOYELLE.has(p))) liste.add(p);
+/** Les deux listes de mots, à partir des dictionnaires et des fréquences (dossier sources/, hors du dépôt). */
+function listes() {
+  const liste = new Set(DEUX);
+  for (const m of [...require('an-array-of-french-words'), ...dicollecte()]) {
+    const p = plat(m); if (bon(p) && p.length > 2 && (/[aeiouy]/.test(p) || SANS_VOYELLE.has(p))) liste.add(p);
+  }
+  const frequents = fs.readFileSync(path.join(racine, 'sources/fr_50k.txt'), 'utf8').split('\n').map(l => l.split(' ')[0]);
+  const courants = new Set();
+  const sur = dicollecte(), ANGLAIS = new Set('jan waters fuel fun tom sam ben dan max ted kit sally job fan set fox ray jet red black white box boss show star stop pool girl boy boys girls story money music man men lady day days night game games play news flash speed power rock soul punk funk live mike jack jimmy bob billy danny rob pat mat les mac hum ok hey mm hmm'.split(' ').filter(m => !['max', 'set', 'box', 'job', 'jet', 'stop', 'star', 'boss', 'flash', 'rock', 'les', 'mat', 'news'].includes(m)));
+  frequents.slice(0, 32000).forEach((m, rang) => { const p = plat(m); if (bon(p) && liste.has(p) && sur.has(m) && !ANGLAIS.has(p) && (p.length > 3 || rang < 9000)) courants.add(p); });
+  return { liste, courants };
 }
-const frequents = fs.readFileSync(path.join(racine, 'sources/fr_50k.txt'), 'utf8').split('\n').map(l => l.split(' ')[0]);
-const courants = new Set();
-const sur = dicollecte(), ANGLAIS = new Set('jan waters fuel fun tom sam ben dan max ted kit sally job fan set fox ray jet red black white box boss show star stop pool girl boy boys girls story money music man men lady day days night game games play news flash speed power rock soul punk funk live mike jack jimmy bob billy danny rob pat mat les mac hum ok hey mm hmm'.split(' ').filter(m => !['max', 'set', 'box', 'job', 'jet', 'stop', 'star', 'boss', 'flash', 'rock', 'les', 'mat', 'news'].includes(m)));
-frequents.slice(0, 32000).forEach((m, rang) => { const p = plat(m); if (bon(p) && liste.has(p) && sur.has(m) && !ANGLAIS.has(p) && (p.length > 3 || rang < 9000)) courants.add(p); });
 
 function graphe(mots) {
   mots = [...mots].sort();
@@ -68,8 +72,9 @@ function graphe(mots) {
   aretes[0] = debut;
   return Buffer.from(Uint32Array.from(aretes).buffer);
 }
-module.exports = { graphe };
+module.exports = { graphe, plat };
 if (require.main === module) {
+  const { liste, courants } = listes();
 const sortie = path.join(racine, 'app/jeux/lettres'); fs.mkdirSync(sortie, { recursive: true });
 for (const [nom, mots] of [['mots', liste], ['courants', courants]]) {
   const b = graphe(mots); fs.writeFileSync(path.join(sortie, nom + '.bin'), b);

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sudoku</title>
+<link rel="stylesheet" href="../../commun/kit.css">
+<style>
+:root{--fond:#4f6787;--fond2:#1d2a3d;--barre:#1a2536;--g:min(calc(100vh - var(--haut) - 2.4rem),58vw)}
+#jeu{display:flex;justify-content:center;align-items:center;gap:2.6rem;padding:0 1.4rem}
+#grille{width:var(--g);height:var(--g);flex:none;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);background:#26344a;border:4px solid #26344a;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px #0008;position:relative}
+.ca{min-height:0;min-width:0;border-radius:0;padding:0;background:#fffdf4;color:#1f5fb8;font:700 calc(var(--g)*.064)/1 DM;box-shadow:inset 0 0 0 .5px #9aa4b3;display:grid;place-items:center;position:relative}
+.ca.d{border-right:3px solid #26344a}.ca.b{border-bottom:3px solid #26344a}
+.ca.don{color:#1c2430}
+.ca.voisin{background:#eaf1fb}.ca.meme{background:#ffe6a3}.ca.choisie{background:#ffd15c;box-shadow:inset 0 0 0 3px #b97b12}
+.ca.faux{color:#c5232f;background:#ffdcd8}.ca.zone{background:#c9f0d4}.ca.cible{background:#7fdc9d;box-shadow:inset 0 0 0 3px #1b7a5d}
+.ca.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:scale(.6)}}
+.notes{position:absolute;inset:4%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);font:700 calc(var(--g)*.0245)/1 DM;color:#52617a;place-items:center}
+.notes b{color:#a8660a}
+#cote{width:min(25rem,34vw);display:flex;flex-direction:column;gap:.9rem}
+#touches{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+#touches button{background:linear-gradient(#fffdf4,#ece3cb);color:#1c2430;border-radius:14px;font:700 min(2.3rem,5vh)/1 DM;min-height:min(4.6rem,9.6vh);flex-direction:column;gap:.1em;box-shadow:0 3px 0 #a99a75}
+#touches button small{font:400 .95rem DM;color:#5d6675}
+#touches button:disabled{opacity:.38}
+#touches.crayon button{background:linear-gradient(#e9f0fb,#c9d8ee);color:#37517a}
+#outils{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+#outils .btn{padding:0 .5em}#outils .btn[aria-pressed=true]{background:#fff3d2;color:#1a2536}
+#mot{min-height:5.4rem;background:#16202fb8;border-radius:14px;padding:.75rem 1rem;font-size:1.08rem;line-height:1.35;display:grid;align-content:center}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div id="grille" aria-label="Grille de sudoku"></div><div id="cote"><div id="mot" role="status"></div><div id="touches"></div><div id="outils"></div></div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>

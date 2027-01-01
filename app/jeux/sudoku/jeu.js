@@ -1,0 +1,45 @@
+'use strict';
+const $ = s => document.querySelector(s), { VOISINS, LIG, COL } = Sudoku, NOMS = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile', expert: 'Expert' }, BONUS = { facile: 10, moyen: 20, difficile: 35, expert: 50 };
+let E = null;      // { encours, niveau, dons, s, g, notes, histoire, temps, aide, signale }
+let ici = null, crayon = false, idee = null, neuf = -1; const garder = () => Pont.garder(E), duree = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const PAROLES = { facile: 'Choisissez une case, puis un chiffre.', moyen: 'Choisissez une case, puis un chiffre.', difficile: 'Le crayon sert à noter les chiffres possibles.', expert: 'Notez tout au crayon : chaque détail compte.' };
+function commencer(niveau, signale) { const r = Sudoku.fabriquer(niveau); E = { encours: true, niveau, signale, dons: r.grille, s: r.solution, g: r.grille.slice(), notes: Array(81).fill(0), histoire: [], temps: 0, aides: 0 }; ici = null; idee = null; crayon = false; Pont.debut(); garder(); dessiner(); }
+
+/* ---------- Jouer ---------- */
+const memoriser = () => { E.histoire.push([E.g.slice(), E.notes.slice()]); if (E.histoire.length > 60) E.histoire.shift(); };
+function ecrire(v) {
+  if (!E?.encours) return; if (ici === null) return Kit.message('Choisissez d’abord une case'); if (E.dons[ici]) { Kit.bruit('non'); return; } idee = null;
+  if (crayon && v) { if (E.g[ici]) return; memoriser(); E.notes[ici] ^= 1 << (v - 1); Kit.bruit('clic'); } else if (!v) { if (!E.g[ici] && !E.notes[ici]) return; memoriser(); if (E.g[ici]) E.g[ici] = 0; else E.notes[ici] = 0; Kit.bruit('prend'); }
+  else { if (E.g[ici] === v) return; memoriser(); E.g[ici] = v; E.notes[ici] = 0; neuf = ici; for (const j of VOISINS[ici]) E.notes[j] &= ~(1 << (v - 1)); Kit.bruit(E.signale && v !== E.s[ici] ? 'non' : 'pose'); } garder(); dessiner(); verifier();
+}
+function verifier() { if (E.g.some(v => !v)) return; if (E.g.every((v, i) => v === E.s[i])) return gagne(); Kit.message('La grille est pleine, mais un chiffre ne va pas', 3600); }
+function annuler() { const h = E.histoire.pop(); if (!h) return; [E.g, E.notes] = h; idee = null; Kit.bruit('carte'); garder(); dessiner(); }
+function noter() { memoriser(); const c = Sudoku.candidats(E.g); E.notes = E.g.map((v, i) => v ? 0 : c[i]); Kit.bruit('carte'); garder(); dessiner(); }
+/** Premier appui : explique le raisonnement. Second appui : écrit le chiffre. */
+function conseil() {
+  if (idee?.pose) { const [i, v] = idee.pose; ici = i; crayon = false; idee = null; return ecrire(v); }
+  const faux = E.g.map((v, i) => v && v !== E.s[i] ? i : -1).filter(i => i >= 0); E.aides++; Kit.bruit('bonus'); if (faux.length) { idee = { zone: [], faux, texte: faux.length > 1 ? 'Ces chiffres ne vont pas. Effacez-les d’abord.' : 'Ce chiffre ne va pas. Effacez-le d’abord.' }; return dessiner(); }
+  const c = Sudoku.candidats(E.g); let avant = null; for (let e; (e = Sudoku.etape(E.g, c));) { if (e.pose) { idee = { pose: e.pose, zone: [...new Set([...(avant?.zone || []), ...(avant ? [] : e.zone)])], texte: avant ? `${avant.texte} Il ne reste alors que le ${e.pose[1]} pour la case verte.` : e.texte }; break; } avant ||= e; for (const [i, b] of e.retire) c[i] &= ~b; } if (!idee) { const i = E.g.findIndex(v => !v); idee = { pose: [i, E.s[i]], zone: [i], texte: `Ici, c’est un ${E.s[i]}.` }; } ici = idee.pose[0]; dessiner();
+}
+async function gagne() {
+  E.encours = false; garder(); dessiner(); Kit.fete(); Kit.bruit('gagne'); Pont.fin({ gagne: true, bonus: BONUS[E.niveau] }); await Kit.attendre(900);
+  const r = await Kit.fenetre('Grille terminée !', `<p class="gros">${NOMS[E.niveau]}</p><p>Finie en ${duree(E.temps)}${E.aides ? `, avec ${E.aides} conseil${E.aides > 1 ? 's' : ''}` : ', sans aucune aide'}.</p>`, [{ texte: 'Nouvelle grille', or: true, valeur: 1 }, { texte: 'Changer de difficulté', valeur: 3 }, { texte: 'Retour à la boîte', valeur: 2 }], { verrou: true }); r === 2 ? Pont.retour() : r === 3 ? nouvelle(true) : commencer(E.niveau, E.signale);
+}
+
+/* ---------- Affichage ---------- */
+function dessiner() {
+  const v0 = ici !== null ? E.g[ici] : 0, V = ici !== null ? new Set(VOISINS[ici]) : new Set(), Z = new Set(idee?.zone), F = new Set(idee?.faux), nb = Array(10).fill(0); for (const v of E.g) nb[v]++;
+  $('#grille').innerHTML = E.g.map((v, i) => { const n = E.notes[i], k = [E.dons[i] ? 'don' : '', COL(i) % 3 === 2 && COL(i) < 8 ? 'd' : '', LIG(i) % 3 === 2 && LIG(i) < 8 ? 'b' : '', idee?.pose?.[0] === i ? 'cible' : Z.has(i) ? 'zone' : i === ici ? 'choisie' : v0 && v === v0 ? 'meme' : !idee && V.has(i) ? 'voisin' : '', F.has(i) || (E.signale && v && v !== E.s[i]) ? 'faux' : '', neuf === i ? 'neuf' : ''].join(' '); return `<button class="ca ${k}" data-i="${i}" tabindex="-1" aria-label="Ligne ${LIG(i) + 1}, colonne ${COL(i) + 1}${v ? ` : ${v}` : ', vide'}">${v || (n ? `<span class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<span>${n >> (x - 1) & 1 ? (x === v0 ? `<b>${x}</b>` : x) : ''}</span>`).join('')}</span>` : '')}</button>`; }).join(''); neuf = -1;
+  $('#touches').className = crayon ? 'crayon' : ''; $('#touches').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => `<button data-v="${v}" ${nb[v] > 8 || !E.encours ? 'disabled' : ''} aria-label="${v}, il en reste ${Math.max(0, 9 - nb[v])}">${v}<small>${nb[v] > 8 ? 'complet' : `reste ${9 - nb[v]}`}</small></button>`).join('');
+  const b = (a, t, ok, p) => `<button class="btn" data-a="${a}" ${ok && E.encours ? '' : 'disabled'} ${p === undefined ? '' : `aria-pressed="${p}"`}>${t}</button>`; $('#outils').innerHTML = b('crayon', 'Crayon', true, crayon) + b('effacer', 'Effacer', true) + b('annuler', Kit.icone('annuler') + 'Annuler', E.histoire.length) + b('noter', 'Tout noter', true) + `<button class="btn ${idee?.pose ? 'or' : ''}" data-a="conseil" style="grid-column:1/-1" ${E.encours ? '' : 'disabled'}>${Kit.icone('idee')}${idee?.pose ? `Écrire le ${idee.pose[1]}` : 'Conseil'}</button>`;
+  $('#mot').textContent = idee?.texte || (crayon ? 'Crayon : les chiffres s’écrivent en petit, pour mémoire.' : PAROLES[E.niveau]); marquer();
+}
+const marquer = () => Kit.score({ [NOMS[E.niveau]]: '', Restent: E.g.filter(v => !v).length, Temps: duree(E.temps) });
+$('#grille').addEventListener('click', e => { const b = e.target.closest('.ca'); if (!b || !E.encours) return; ici = ici === +b.dataset.i ? null : +b.dataset.i; idee = null; Kit.bruit('clic'); dessiner(); });
+$('#touches').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ecrire(+b.dataset.v); });
+$('#outils').addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a === 'crayon') { crayon = !crayon; idee = null; Kit.bruit('clic'); dessiner(); } if (a === 'effacer') ecrire(0); if (a === 'annuler') annuler(); if (a === 'noter') noter(); if (a === 'conseil') conseil(); });
+addEventListener('keydown', e => { if (!E?.encours || Kit.fenetreOuverte() || e.ctrlKey) return; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[e.key], v = /^(Digit|Numpad)([1-9])$/.exec(e.code)?.[2]; if (v) ecrire(+v); else if (d) { ici = ici === null ? 40 : Math.abs(d) === 1 ? LIG(ici) * 9 + (COL(ici) + d + 9) % 9 : (ici + d + 81) % 81; idee = null; dessiner(); } else if (e.key === 'Backspace' || e.key === 'Delete') ecrire(0); else if (e.key === 'n' || e.key === 'c') { crayon = !crayon; dessiner(); } else return; e.preventDefault(); });
+setInterval(() => { if (E?.encours && document.hasFocus() && !Kit.fenetreOuverte()) { E.temps++; marquer(); if (E.temps % 15 === 0) garder(); } }, 1000); addEventListener('pagehide', () => { if (E?.encours) garder(); });
+async function nouvelle(premiere) { const r = await Kit.reglages('Sudoku', [{ cle: 'niveau', titre: 'Difficulté', choix: [{ valeur: 'facile', texte: 'Facile', detail: 'Pour se détendre' }, { valeur: 'moyen', texte: 'Moyen', detail: 'Un peu de recherche' }, { valeur: 'difficile', texte: 'Difficile', detail: 'Le crayon aide bien' }, { valeur: 'expert', texte: 'Expert', detail: 'Pour les mordus' }] }, { cle: 'signale', titre: 'Montrer les erreurs en rouge', choix: [{ valeur: true, texte: 'Oui' }, { valeur: false, texte: 'Non' }] }], { niveau: E?.niveau || 'facile', signale: E?.signale ?? true }, 'Nouvelle grille', '', { verrou: premiere }); if (r) commencer(r.niveau, r.signale); }
+Kit.barre({ titre: 'Sudoku', nouvelle: () => nouvelle(false), regles: '<p>Remplissez la grille avec les chiffres de 1 à 9. Chaque chiffre apparaît <b>une seule fois</b> dans chaque ligne, chaque colonne et chaque carré.</p><ul><li>Choisissez une case, puis un chiffre. Le clavier marche aussi.</li><li><b>Crayon</b> : noter en petit les chiffres possibles.</li><li><b>Tout noter</b> : remplir ces notes d’un coup.</li><li><b>Conseil</b> : un premier appui explique le raisonnement, un second écrit le chiffre.</li></ul><p>Chaque grille est neuve et n’a qu’une solution. Il n’est jamais nécessaire de deviner.</p>' });
+E = Pont.reprendre(); if (E?.encours) dessiner(); else { const e = E; E = null; E = e; nouvelle(true); }
