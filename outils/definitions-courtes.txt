@@ -264,7 +264,7 @@ PEP: Dynamisme
 PEU: Pas beaucoup
 PIC: Montagne pointue | Celui du Midi est connu
 PIE: Oiseau bavard | Oiseau voleur | Oiseau noir et blanc
-PIN: Arbre des Landes | Il donne des pommes qui ne se mangent pas
+PIN: Arbre des Landes | L’écureuil aime ses pommes
 PIS: Mamelle de la vache | Plus mal
 PLI: Il est repassé au fer | Levée, à la belote
 PLU: Été agréable | Tombé du ciel
@@ -376,7 +376,7 @@ TROP: Plus qu’il ne faut | À l’excès
 ELLE: Pronom féminin | Cette femme-là
 NOUS: Vous et moi | Pronom du pluriel
 VOUS: Pronom de politesse | Pas nous
-SOUS: Le contraire de sur | Au-dessous de
+SOUS: Le contraire de sur | Plus bas que
 VERS: En direction de | Ils riment dans un poème
 CHEZ: Dans la maison de | ___ grand-mère
 DONC: Par conséquent | Je pense, ___ je suis
@@ -411,3 +411,381 @@ LILLE: Grande ville du Nord
 METZ: Ville de Moselle
 CAEN: Ville de Normandie
 ROME: Capitale de l’Italie | Elle ne s’est pas faite en un jour
+CHEVAL: Il galope | On le monte avec une selle
+CHAT: Il ronronne | Il court après la souris
+CHIEN: Il aboie | Le meilleur ami de l’homme
+VACHE: Elle donne du lait | Elle regarde passer les trains
+LAPIN: Il aime les carottes | Il sort du chapeau du magicien
+SOURIS: Petit rongeur | Elle a peur du chat
+LION: Roi des animaux | Il a une crinière
+TIGRE: Fauve rayé
+LOUP: Il a mangé la grand-mère | Il hurle dans la forêt
+OURS: Il aime le miel | Il dort tout l’hiver
+POULE: Elle pond des œufs | Elle vit avec le coq
+CANARD: Il nage dans la mare | Il fait coin-coin
+MOUTON: On le tond pour sa laine | On en compte pour dormir
+CHEVRE: Celle de Monsieur Seguin | Son lait fait du fromage
+COCHON: Il a la queue en tire-bouchon
+VEAU: Petit de la vache
+AGNEAU: Petit de la brebis
+OISEAU: Il a des plumes et un bec
+AIGLE: Grand rapace
+HIBOU: Oiseau de nuit
+CYGNE: Grand oiseau blanc au long cou
+PIGEON: Oiseau des villes | Il roucoule
+MOUCHE: Elle agace en volant | Insecte du cocher
+ABEILLE: Elle fabrique le miel
+FOURMI: Elle n’est pas prêteuse
+SERPENT: Il rampe | Il a tenté Ève
+TORTUE: Elle a battu le lièvre
+POISSON: Il a des nageoires | Il vit dans l’eau
+REQUIN: Il a des dents redoutables
+BALEINE: Le plus gros des animaux
+SINGE: Il aime les bananes
+GIRAFE: Elle a un très long cou
+ZEBRE: Il porte un pyjama rayé
+PAIN: Le boulanger le fabrique | Baguette
+LAIT: Il vient de la vache | Boisson blanche
+BEURRE: On l’étale sur les tartines
+FROMAGE: Il y en a un pour chaque jour
+SUCRE: On en met dans le café
+MIEL: Produit de la ruche
+CAFE: Boisson noire du matin
+OEUF: Il est à la coque ou au plat
+SALADE: Laitue | Elle se mange en vinaigrette
+SOUPE: Potage | Elle fait grandir
+TARTE: Elle est aux pommes ou aux fraises
+GATEAU: On y plante des bougies
+CREPE: On la fait sauter à la Chandeleur
+POMME: Fruit de Normandie | Ève l’a croquée
+POIRE: Fruit de la Belle-Hélène
+CERISE: Petit fruit rouge à noyau
+FRAISE: Fruit rouge du printemps
+BANANE: Fruit jaune et courbé
+ORANGE: Agrume | Couleur entre rouge et jaune
+CITRON: Agrume très acide
+RAISIN: Il devient du vin
+MELON: Fruit de Cavaillon
+PRUNE: Petit fruit violet ou jaune
+PECHE: Fruit à la peau de velours
+OLIVE: On en tire de l’huile
+TOMATE: Elle est rouge et ronde
+CAROTTE: Légume orange
+RADIS: Petit légume rose qui pique
+POIREAU: Légume long, vert et blanc
+OIGNON: Il fait pleurer
+NAVET: Légume ou mauvais film
+MAISON: On y habite | Demeure
+TOIT: Il couvre la maison
+PORTE: On y frappe avant d’entrer
+FENETRE: Ouverture avec des carreaux
+TABLE: On la met avant le repas
+CHAISE: On s’assoit dessus
+FAUTEUIL: Siège confortable
+LAMPE: Elle éclaire | Aladin en avait une
+MIROIR: On s’y regarde | Glace
+TAPIS: On le secoue par la fenêtre
+RIDEAU: Il se lève au théâtre
+CUISINE: Pièce où l’on prépare les repas
+SALON: On y reçoit ses invités
+CAVE: On y garde le vin
+GRENIER: Pièce sous le toit
+JARDIN: On y fait pousser des fleurs
+CLEF: Elle ouvre la serrure
+BALAI: La sorcière vole dessus
+SAVON: Il mousse et il lave
+BAIN: On le prend dans une baignoire
+DRAP: Linge de lit
+OREILLER: On y pose la tête pour dormir
+VERRE: On boit dedans
+TASSE: On y boit le café
+ASSIETTE: On mange dedans
+COUTEAU: Il coupe
+CUILLERE: Elle sert à manger la soupe
+FOUR: On y cuit le gâteau
+POELE: On y fait sauter les crêpes
+TETE: Elle porte les cheveux
+MAIN: Elle a cinq doigts
+PIED: On le chausse
+BRAS: Entre l’épaule et la main
+JAMBE: Entre la cuisse et le pied
+GENOU: Articulation de la jambe
+DOIGT: Index ou majeur
+OREILLE: Elle sert à entendre
+BOUCHE: Elle s’ouvre pour parler
+DENT: Elle mord | La petite souris l’emporte
+LANGUE: Elle sert à goûter
+VENTRE: Il gargouille quand on a faim
+COEUR: Il bat | Couleur des cartes
+EPAULE: On y porte le sac
+COUDE: Articulation du bras
+OEIL: Il sert à voir
+ROBE: Vêtement de femme
+JUPE: Elle est courte ou longue
+CHAPEAU: On le porte sur la tête
+GANT: Il réchauffe la main
+MANTEAU: On le met quand il fait froid
+CHEMISE: Vêtement à col et boutons
+ECHARPE: Elle tient chaud au cou
+BOTTE: Chaussure haute | Le chat en avait
+BOUTON: Il ferme la chemise
+LUNETTES: Elles aident à mieux voir
+MERE: Maman
+PERE: Papa
+FILS: Garçon de ses parents
+FILLE: Le contraire de garçon
+FRERE: Jacques, dans la chanson
+SOEUR: Fille des mêmes parents
+ONCLE: Mari de la tante
+TANTE: Sœur du père ou de la mère
+NEVEU: Fils du frère
+NIECE: Fille du frère
+MARI: Époux
+FEMME: Épouse
+MAMAN: Mère
+MAMIE: Grand-mère
+PAPI: Grand-père
+BEBE: Il dort dans un berceau
+ENFANT: Garçon ou fille
+GARCON: Le contraire de fille
+VOISIN: Il habite à côté
+REINE: Femme du roi | Dame aux échecs
+PRINCE: Fils du roi | Il est charmant
+JOUR: Le contraire de la nuit
+NUIT: Elle tombe le soir
+MATIN: Début de la journée
+SOIR: Fin de la journée
+MIDI: L’heure du déjeuner
+HEURE: Soixante minutes
+MINUTE: Soixante secondes
+ANNEE: Douze mois
+MOIS: Il y en a douze dans l’année
+SEMAINE: Sept jours
+HIVER: La saison du froid
+AUTOMNE: Saison des feuilles mortes
+DEMAIN: Le jour d’après
+SOLEIL: Il brille dans le ciel | Il fait bronzer
+ETOILE: Elle brille la nuit
+CIEL: Il est bleu par beau temps
+NUAGE: Il apporte la pluie
+PLUIE: Elle tombe des nuages
+NEIGE: Elle tombe en flocons
+VENT: Il souffle
+ORAGE: Éclairs et tonnerre
+TERRE: Notre planète
+PLAGE: On y fait des châteaux de sable
+SABLE: On en fait des châteaux
+VAGUE: Le surfeur l’attend
+BATEAU: Il navigue | Il a une coque
+PORT: Abri des navires
+RIVIERE: Cours d’eau
+FLEUVE: La Seine ou la Loire
+MONTAGNE: Les Alpes ou les Pyrénées
+FORET: Elle est pleine d’arbres
+BOIS: Petite forêt | Le menuisier le travaille
+ARBRE: Il a des feuilles et un tronc
+FEUILLE: Elle tombe en automne
+FLEUR: Rose ou tulipe
+ROSE: Fleur à épines | Couleur
+TULIPE: Fleur de Hollande
+HERBE: Elle est verte, on la tond
+CHENE: Arbre aux glands
+SAPIN: On le décore à Noël
+CHAMP: On y cultive le blé
+FERME: On y élève des animaux
+VILLE: Paris ou Lyon
+VILLAGE: Petite commune
+ROUTE: Les voitures y roulent
+PONT: Il enjambe la rivière | Celui d’Avignon
+GARE: On y prend le train
+TRAIN: Il roule sur des rails
+AVION: Il a deux ailes et des réacteurs
+VOITURE: Automobile
+VELO: Il a deux roues et des pédales
+ROUE: Elle tourne | Le paon la fait
+ECOLE: On y apprend à lire
+MAITRE: Il fait la classe
+ELEVE: Il est assis en classe
+LIVRE: On le lit | Roman
+LETTRE: Le facteur l’apporte | A ou B
+STYLO: Il sert à écrire
+CRAYON: On le taille
+PAPIER: On écrit dessus
+CAHIER: L’écolier écrit dedans
+GOMME: Elle efface
+REGLE: Elle sert à tirer des traits
+IMAGE: Elle est sage, parfois
+PHOTO: Souvenir en images
+FILM: On le voit au cinéma
+MUSIQUE: Art des sons
+CHANSON: Elle a un refrain
+PIANO: Il a des touches noires et blanches
+VIOLON: Instrument à cordes et à archet
+GUITARE: Instrument à six cordes
+TAMBOUR: On le bat
+DANSE: La valse ou le tango
+FETE: Elle se souhaite | Jour de joie
+CARTE: L’as ou le roi | Plan
+JOUET: Le Père Noël l’apporte
+POUPEE: Jouet à habiller
+BALLON: On joue au football avec
+BALLE: Elle rebondit
+MEDECIN: Il soigne les malades
+FACTEUR: Il apporte le courrier
+BOUCHER: Il vend de la viande
+POMPIER: Il éteint les incendies
+COIFFEUR: Il coupe les cheveux
+POLICE: Elle arrête les voleurs
+VOLEUR: La police lui court après
+ARGENT: Il ne fait pas le bonheur
+PIECE: Monnaie ronde
+EURO: Il a remplacé le franc
+MARCHE: On y fait ses courses | Élément de l’escalier
+CADEAU: On le déballe à Noël
+MANGER: Se nourrir
+BOIRE: Avaler un liquide
+DORMIR: Être dans les bras de Morphée
+LIRE: Parcourir un livre
+ECRIRE: Tracer des lettres
+CHANTER: Faire comme le rossignol
+DANSER: Valser
+RIRE: Montrer sa joie
+PLEURER: Verser des larmes
+PARLER: Dire des mots
+COURIR: Aller très vite à pied
+NAGER: Avancer dans l’eau
+SAUTER: Quitter le sol d’un bond
+VOLER: Faire comme l’oiseau | Dérober
+TOMBER: Perdre l’équilibre
+OUVRIR: Le contraire de fermer
+FERMER: Le contraire d’ouvrir
+ENTRER: Le contraire de sortir
+SORTIR: Le contraire d’entrer
+MONTER: Le contraire de descendre
+DONNER: Offrir
+PRENDRE: Saisir
+ACHETER: Payer pour avoir
+VENDRE: Le contraire d’acheter
+PAYER: Passer à la caisse
+JOUER: S’amuser
+GAGNER: Le contraire de perdre
+PERDRE: Égarer | Ne pas gagner
+AIMER: Avoir de l’amour
+AMOUR: Cupidon en est le dieu
+REVE: On le fait en dormant
+REVER: Voir des images en dormant
+LAVER: Rendre propre
+COUDRE: Travailler avec du fil
+CUIRE: Mettre au four
+PEINDRE: Faire comme Picasso
+GRAND: Le contraire de petit
+PETIT: Le contraire de grand
+GROS: Le contraire de maigre
+LONG: Le contraire de court
+COURT: Le contraire de long
+HAUT: Le contraire de bas
+CHAUD: Le contraire de froid
+FROID: Le contraire de chaud
+VIEUX: Qui a beaucoup d’années
+JEUNE: Le contraire de vieux
+BEAU: Joli
+BELLE: Jolie
+JOLI: Agréable à voir
+LAID: Le contraire de beau
+RICHE: Il a beaucoup d’argent
+PAUVRE: Il n’a pas d’argent
+SALE: Il faut le laver
+PROPRE: Bien lavé
+VIDE: Le contraire de plein
+PLEIN: Le contraire de vide
+LOURD: Le contraire de léger
+LEGER: Comme une plume
+RAPIDE: Qui va vite
+LENT: Comme la tortue
+DOUX: Comme un agneau
+CALME: Tranquille
+GENTIL: Agréable avec les autres
+SAGE: Comme une image
+DROLE: Il fait rire
+TRISTE: Il a envie de pleurer
+MALADE: Il garde le lit
+ROUGE: Couleur de la tomate
+BLEU: Couleur du ciel
+VERT: Couleur de l’herbe
+JAUNE: Couleur du citron
+NOIR: Couleur du charbon
+BLANC: Couleur de la neige
+GRIS: Couleur de la souris
+BRUN: Couleur du chocolat
+QUATRE: Pattes du chat
+CINQ: Doigts de la main
+ZERO: Rien, en chiffre
+TEST: Essai
+LASER: Rayon très fin
+CREME: Elle est fouettée ou anglaise
+ESPRIT: Il est vif ou mal tourné
+ANGE: Il a des ailes et une auréole
+DIABLE: Il a des cornes et une fourche
+EGLISE: Elle a un clocher
+MESSE: Elle est dite par le curé
+CURE: Prêtre de la paroisse
+CLOCHE: Elle sonne à Pâques
+CHATEAU: Versailles en est un
+TOUR: Celle de Pise penche
+STATUE: Celle de la Liberté est connue
+MUSEE: Le Louvre en est un
+THEATRE: On y joue des pièces
+CIRQUE: On y voit des clowns
+CLOWN: Il a un nez rouge
+ESPAGNE: Pays de Madrid
+ITALIE: Pays en forme de botte
+FRANCE: Pays du coq
+EUROPE: Continent de la France
+AFRIQUE: Continent des lions
+ASIE: Continent de la Chine
+CHINE: Pays de la Grande Muraille
+SUISSE: Pays des montres et du chocolat
+SEINE: Elle passe sous le pont Mirabeau
+ALPES: On y skie
+CORSE: Île de Beauté
+NANTES: Ville des ducs de Bretagne
+AMIENS: Ville de la Somme
+NANCY: Ville de la place Stanislas
+TOURS: Grande ville sur la Loire
+DIJON: Ville de la moutarde
+REIMS: Ville du champagne
+BREST: Port de Bretagne
+NIMES: Ville aux arènes romaines
+ARLES: Ville où peignit Van Gogh
+TOULON: Port du Var
+ALBI: Ville du Tarn
+SENS: Ville de l’Yonne | L’ouïe en est un
+OUEST: Le Soleil s’y couche
+NORD: La boussole l’indique
+AURORE: Lever du jour
+IDEE: Elle vient à l’esprit
+ERREUR: Elle est humaine
+SECRET: On ne doit pas le répéter
+SOMMEIL: Il vient le soir
+REVEIL: Il sonne le matin
+REPAS: Déjeuner ou dîner
+DINER: Repas du soir
+DESSERT: Il termine le repas
+MENU: Liste des plats
+VIANDE: Le boucher la vend
+JAMBON: Il est cru ou blanc
+RIZIERE: On y cultive le riz
+NOIX: Elle a une coquille à casser
+CORDE: On y pend le linge | On saute avec
+CLOU: Le marteau l’enfonce
+MARTEAU: Il enfonce les clous
+SCIE: Elle coupe le bois
+PELLE: Outil du jardinier
+SEAU: On y met de l’eau
+ECHELLE: On y monte barreau par barreau
+OUTIL: Marteau ou tournevis
+LAINE: On en fait des tricots
+SOIE: Tissu du ver
+COTON: Plante des tee-shirts
+TISSU: Étoffe
+AIGUILLE: Elle est dans la botte de foin

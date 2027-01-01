@@ -28,7 +28,7 @@
   function lire(T, l, h) { const S = []; for (const [A, B, pas, rang, sens] of [[h, l, 1, l, 'h'], [l, h, l, 1, 'v']]) for (let a = 0; a < A; a++) for (let b = 0; b < B;) { const C = []; while (b < B && T[a * rang + b * pas] !== '#') C.push(a * rang + b++ * pas); if (C.length > 1) S.push({ mot: C.map(i => T[i]).join(''), sens, C }); b++; } return S; }
   /** Toutes les cases blanches se touchent-elles, et chacune appartient-elle à un mot ? */
   function saine(T, l, h) { const S = lire(T, l, h), vu = new Set(S.flatMap(s => s.C)); if (T.some((c, i) => c !== '#' && !vu.has(i))) return false; const d = T.findIndex(c => c !== '#'), F = [d], V = new Set(F); while (F.length) { const i = F.pop(), x = i % l; for (const j of [x ? i - 1 : -1, x < l - 1 ? i + 1 : -1, i - l, i + l]) if (j >= 0 && j < l * h && T[j] !== '#' && !V.has(j)) { V.add(j); F.push(j); } } return V.size === T.filter(c => c !== '#').length; }
-  const TAILLES = { croises: { petite: [7, 7], moyenne: [9, 9], grande: [11, 11] }, fleches: { petite: [8, 6], moyenne: [10, 7], grande: [12, 9] } }, NIVEAUX = { facile: 7000, moyen: 16000, difficile: 1e9 };
+  const TAILLES = { croises: { petite: [7, 7], moyenne: [9, 9], grande: [11, 11] }, fleches: { petite: [8, 6], moyenne: [10, 7], grande: [12, 9] } }, NIVEAUX = { facile: 9000, moyen: 18000, difficile: 1e9 };
   let LEX = null; const lexique = D => LEX ||= D.split('\n').map(l => { const [m, r, ...d] = l.split('|'); return { m, r: +r, d: d.map(t => [+t[0], t.slice(1)]) }; });
   /** Une définition assez courte pour tenir dans une case fléchée. */
   const courte = (t, max = 38) => t.length <= max && t.split(/[ -]/).every(w => w.length < 12);

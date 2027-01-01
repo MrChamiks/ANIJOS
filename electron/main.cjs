@@ -10,6 +10,8 @@ if (DONNEES) app.setPath('userData', DONNEES);
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'anijos', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 if (!app.requestSingleInstanceLock()) app.quit();
+// Les vues à 360 degrés marchent aussi sur un ordinateur sans carte graphique utilisable (la page n'exécute que nos propres fichiers).
+app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 
 let fenetre = null;
 const fichier = nom => path.join(app.getPath('userData'), nom);
