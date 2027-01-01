@@ -2,6 +2,10 @@
 
 Le texte placé sous un numéro de version s'affiche dans ANIJOS au moment de la mise à jour.
 
+## 1.0.2
+
+Linux : ANIJOS existe aussi en paquet .deb pour Ubuntu, et la boîte ne se ferme plus toute seule sur un petit écran ou avec un affichage agrandi.
+
 ## 1.0.1
 
 Berlingots : si vous quittez le jeu pendant la fête de fin de niveau, votre victoire est bien gardée.

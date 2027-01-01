@@ -1,0 +1,75 @@
+# De vraies machines Ubuntu, avec leur bureau complet en français : l'AppImage et le paquet .deb s'ouvrent, se ferment et se mettent à jour.
+# Long (un quart d'heure) : à lancer à la main, ou en envoyant la branche essai-linux, avant une version qui touche à Linux.
+# Le compte rendu s'affiche sous l'essai et dans les branches essai-resultat-….
+name: Bureau Ubuntu
+on:
+  workflow_dispatch:
+  push:
+    branches: [essai-linux]
+permissions:
+  contents: write
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx electron-builder --linux --publish never
+      - name: Une fausse version suivante, pour la mise à jour
+        run: npx electron-builder --linux --publish never -c.extraMetadata.version=1.0.99 -c.directories.output=dist/maj
+      - run: |
+          mkdir sortie; cp dist/*.AppImage sortie/nouvelle.AppImage; cp dist/*.deb sortie/; mkdir sortie/maj; cp dist/maj/*.deb dist/maj/*.AppImage dist/maj/latest-linux.yml sortie/maj/; cp "$(which node)" sortie/node; cat dist/latest-linux.yml; ls -lR sortie
+          cd /tmp; "$GITHUB_WORKSPACE/sortie/nouvelle.AppImage" --appimage-extract > /dev/null; test ! -e squashfs-root/resources/package-type
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sortie
+          path: sortie
+          retention-days: 3
+  bureau:
+    needs: fabriquer
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: [noble, resolute, stonking] # 24.04, 26.04, 26.10
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: sortie
+          path: sortie
+      - run: bash tests/linux-machine.sh ${{ matrix.ubuntu }} tout
+      - name: Compte rendu
+        run: bash tests/linux-rendu.sh deb-${{ matrix.ubuntu }}
+  double-clic:
+    needs: fabriquer
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: sortie
+          path: sortie
+      - run: bash tests/linux-machine.sh resolute double-clic
+      - run: bash tests/linux-rendu.sh double-clic
+  # La mise à jour du .deb et de l'AppImage, sans bureau ni mot de passe : deux minutes.
+  mise-a-jour:
+    needs: fabriquer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: sortie
+          path: sortie
+      - run: bash tests/linux-maj.sh > resultat.txt 2>&1; cat resultat.txt
+      - if: always()
+        run: mkdir -p /tmp/r; cp resultat.txt /tmp/r/; bash tests/linux-rendu.sh maj

@@ -7,6 +7,8 @@
   "license": "UNLICENSED",
   "private": true,
   "main": "electron/main.cjs",
+  "desktopName": "anijos.desktop",
+  "homepage": "https://github.com/MrChamiks/ANIJOS",
   "repository": {
     "type": "git",
     "url": "https://github.com/MrChamiks/ANIJOS.git"
@@ -85,15 +87,25 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "electron/icone.png",
       "category": "Game",
-      "synopsis": "La boîte à jeux de la famille",
-      "artifactName": "ANIJOS-${version}.${ext}"
+      "synopsis": "Quinze jeux pour toute la famille",
+      "description": "Belote, mahjong, dominos, sudoku, puzzle et dix autres jeux, sans internet.",
+      "artifactName": "ANIJOS-${version}.${ext}",
+      "syncDesktopName": true,
+      "maintainer": "MrChamiks <88534256+MrChamiks@users.noreply.github.com>"
     },
     "toolsets": {
       "appimage": "1.0.3"
-    }
+    },
+    "afterPack": "outils/lanceur-linux.cjs"
   }
 }

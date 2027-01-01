@@ -31,7 +31,7 @@ jobs:
       - run: npm test
       - run: npx electron-builder ${{ matrix.pour }} --publish never
       - if: runner.os == 'Linux'
-        run: bash tests/appimage.sh dist/*.AppImage
+        run: bash tests/appimage.sh dist/*.AppImage && bash tests/deb.sh dist/*.deb
       - uses: actions/upload-artifact@v7
         with:
           name: installateur-${{ matrix.os }}
@@ -39,6 +39,7 @@ jobs:
             dist/*.exe
             dist/*.exe.blockmap
             dist/*.AppImage
+            dist/*.deb
             dist/latest*.yml
           if-no-files-found: error
           retention-days: 3

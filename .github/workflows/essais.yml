@@ -53,3 +53,5 @@ jobs:
       - run: npx electron-builder --linux --publish never
       - name: L'AppImage démarre toute seule
         run: bash tests/appimage.sh dist/*.AppImage
+      - name: Le paquet .deb s'installe et démarre
+        run: bash tests/deb.sh dist/*.deb

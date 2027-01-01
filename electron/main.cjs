@@ -1,6 +1,6 @@
 // Programme principal d'ANIJOS : ouvre la fenêtre, sert les fichiers de la boîte, garde le profil, gère les mises à jour.
 const { app, BrowserWindow, ipcMain, protocol, session, shell } = require('electron');
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 
 const RACINE = path.join(__dirname, '..', 'app');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff', '.woff2': 'font/woff2' };
@@ -12,6 +12,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'anijos', privileges: { standard
 if (!app.requestSingleInstanceLock()) app.quit();
 // Les vues à 360 degrés marchent aussi sur un ordinateur sans carte graphique utilisable (la page n'exécute que nos propres fichiers).
 app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+const LINUX = process.platform === 'linux';
 
 let fenetre = null;
 const fichier = nom => path.join(app.getPath('userData'), nom);
@@ -43,7 +44,8 @@ ipcMain.handle('quitter', () => app.quit());
 
 function ouvrir() {
   fenetre = new BrowserWindow({
-    width: 1360, height: 850, minWidth: 960, minHeight: 620, show: false, backgroundColor: '#5b3620', title: 'ANIJOS',
+    // Sous Wayland, une taille minimale plus grande que la place disponible ferme l'application : on n'en impose presque pas.
+    width: 1360, height: 850, minWidth: LINUX ? 480 : 960, minHeight: LINUX ? 320 : 620, show: false, backgroundColor: '#5b3620', title: 'ANIJOS',
     icon: path.join(__dirname, process.platform === 'win32' ? 'icone.ico' : 'icone.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: true }
   });
@@ -70,6 +72,11 @@ app.on('second-instance', () => { if (fenetre) { if (fenetre.isMinimized()) fene
 app.on('window-all-closed', () => app.quit());
 
 /* ---------- Mises à jour depuis GitHub ---------- */
+// Installé par un paquet .deb : chaque mise à jour demande le mot de passe de l'ordinateur, donc jamais en quittant sans prévenir.
+const DEB = LINUX && app.isPackaged && fs.existsSync(path.join(process.resourcesPath, 'package-type'));
+// Une fois les fichiers remplacés, app.relaunch() plante sous Ubuntu : on attend la fin de cette boîte, puis le lanceur ouvre la nouvelle,
+// sans rien garder d'ouvert de l'ancienne (fichiers, connexions).
+const rouvrir = () => spawn('/bin/bash', ['-c', 'for f in /proc/$$/fd/*; do f=${f##*/}; [ "$f" -gt 2 ] && eval "exec $f>&-"; done; n=0; while kill -0 "$0" 2>/dev/null && [ $n -lt 50 ]; do sleep .2; n=$((n+1)); done; exec "$@"', String(process.pid), path.join(process.resourcesPath, '..', 'anijos'), ...process.argv.slice(1)], { detached: true, stdio: 'ignore' }).unref();
 function misesAJour() {
   // Le dernier état est gardé : la page le redemande en s'ouvrant, même si l'annonce est partie avant qu'elle soit prête.
   let dernier = null; const dire = (etat, plus = {}) => { dernier = { etat, ...plus }; fenetre?.webContents.send('maj', dernier); };
@@ -78,7 +85,7 @@ function misesAJour() {
   const moteur = () => {
     if (auto) return auto;
     auto = require('electron-updater').autoUpdater;
-    auto.autoDownload = false; auto.autoInstallOnAppQuit = app.isPackaged; auto.allowDowngrade = false;
+    auto.autoDownload = false; auto.autoInstallOnAppQuit = app.isPackaged && !DEB; auto.allowDowngrade = false;
     if (MAJ) { auto.forceDevUpdateConfig = true; auto.setFeedURL(MAJ === 'github' ? { provider: 'github', owner: 'MrChamiks', repo: 'ANIJOS' } : { provider: 'generic', url: MAJ }); }
     auto.on('checking-for-update', () => dire('recherche'));
     auto.on('update-available', i => dire('disponible', { version: i.version, notes: typeof i.releaseNotes === 'string' ? i.releaseNotes.replace(/<[^>]+>/g, '').slice(0, 1500) : '' }));
@@ -92,7 +99,9 @@ function misesAJour() {
   const chercher = async () => { if (['telechargement', 'prete'].includes(dernier?.etat)) return dire(dernier.etat, dernier); if (!possible()) return dire('a-jour'); try { await moteur().checkForUpdates(); } catch { /* déjà annoncé par l'évènement error */ } };
   ipcMain.handle('maj-chercher', chercher);
   ipcMain.handle('maj-telecharger', async () => { try { await moteur().downloadUpdate(); } catch { /* idem */ } });
-  ipcMain.handle('maj-installer', () => { if (app.isPackaged) moteur().quitAndInstall(true, true); });
+  // L'évènement before-quit-for-update n'arrive que si l'installation a réussi.
+  if (DEB) require('electron').autoUpdater.once('before-quit-for-update', rouvrir);
+  ipcMain.handle('maj-installer', () => { if (app.isPackaged) moteur().quitAndInstall(true, !DEB); });
   fenetre.webContents.once('did-finish-load', () => setTimeout(chercher, 1500)); setInterval(chercher, 6 * 3600e3);
 }
 
