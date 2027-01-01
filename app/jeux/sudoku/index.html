@@ -22,6 +22,7 @@
 #outils{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 #outils .btn{padding:0 .5em}#outils .btn[aria-pressed=true]{background:#fff3d2;color:#1a2536}
 #mot{min-height:5.4rem;background:#16202fb8;border-radius:14px;padding:.75rem 1rem;font-size:1.08rem;line-height:1.35;display:grid;align-content:center}
+#jeu>*{position:relative;z-index:1}
 </style></head>
 <body><header id="barre"></header><main id="jeu" class="feutre"><div id="grille" aria-label="Grille de sudoku"></div><div id="cote"><div id="mot" role="status"></div><div id="touches"></div><div id="outils"></div></div></main>
 <script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>

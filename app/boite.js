@@ -10,9 +10,14 @@ const JEUX = [
   { id: 'france', nom: 'La France à la Carte', detail: 'Où sommes-nous ?', feutre: '#2c7fac' },
   { id: 'black-jack', nom: 'Black Jack', detail: 'Approchez de 21', feutre: '#8a1f30' },
   { id: 'blocs', nom: 'Pluie de Blocs', detail: 'Remplissez les lignes', feutre: '#45327a' },
-  { id: 'casse-briques', nom: 'Casse-Briques', detail: 'Trente murs à abattre', feutre: '' }
+  { id: 'casse-briques', nom: 'Casse-Briques', detail: 'Trente murs à abattre', feutre: '' },
+  { id: 'sudoku', nom: 'Sudoku', detail: 'Une grille toute neuve', feutre: '#4f6787' },
+  { id: 'mots-meles', nom: 'Mots Mêlés', detail: 'Ouvrez l’œil', feutre: '#c07a2c' },
+  { id: 'mots-croises', nom: 'Mots Croisés', detail: 'Ou fléchés, au choix', feutre: '#6b4a63' },
+  { id: 'berlingots', nom: 'Berlingots', detail: 'Alignez les bonbons', feutre: '#c24f7e' },
+  { id: 'salade', nom: 'Salade de Fruits', detail: 'Jusqu’à la pastèque', feutre: '#4c8f3c' }
 ];
-const VUES = { rami: '24 10 252 200', lettres: '28 16 250 190', belote: '40 10 222 200', france: '42 4 216 216', dominos: '44 14 222 200', mahjong: '52 14 216 200', 'casse-briques': '16 8 268 212' };
+const VUES = { rami: '24 10 252 200', lettres: '28 16 250 190', belote: '40 10 222 200', france: '42 4 216 216', dominos: '44 14 222 200', mahjong: '52 14 216 200', sudoku: '40 6 220 206', 'mots-meles': '36 6 228 206', 'mots-croises': '36 6 228 206', berlingots: '44 8 212 204', salade: '40 4 220 210', 'casse-briques': '16 8 268 212' };
 const parId = Object.fromEntries(JEUX.map(j => [j.id, j]));
 
 /* ---------- Rangement ---------- */
@@ -46,7 +51,7 @@ function encours(id) {
 function dessinerCases() {
   const fav = profil.vue === 'favoris', liste = fav ? JEUX.filter(j => profil.favoris.includes(j.id)) : JEUX, n = liste.length, z = $('#cases');
   for (const b of document.querySelectorAll('#onglets button')) b.setAttribute('aria-selected', b.dataset.vue === profil.vue);
-  z.style.setProperty('--col', n <= 3 ? 3 : n === 4 ? 4 : n <= 6 ? 3 : n <= 8 ? 4 : 5); z.classList.toggle('peu', n <= 4);
+  z.style.setProperty('--col', n <= 3 ? 3 : n === 4 ? 4 : n <= 6 ? 3 : n <= 8 ? 4 : n <= 15 ? 5 : 6); z.classList.toggle('peu', n <= 4);
   if (!n) { z.innerHTML = `<div class="vide"><h2>Pas encore de favori</h2>Dans « Tous les jeux », appuyez sur l’étoile ${icone('etoile', 26)} d’un jeu pour le retrouver ici.</div>`; return; }
   z.innerHTML = liste.map(j => {
     const f = profil.jeux[j.id], ec = encours(j.id), d = ec ? 'Partie en cours' : f?.victoires ? `${f.victoires} victoire${f.victoires > 1 ? 's' : ''}` : j.detail, e = profil.favoris.includes(j.id);
@@ -128,7 +133,7 @@ function surMaj(e) {
 }
 
 /* ---------- Gestes ---------- */
-const CREDITS = `<p>ANIJOS est fait pour la famille par MrChamiks.</p><h3>Éléments libres utilisés</h3><ul><li>Lettres : Fraunces et DM Sans (licence OFL).</li><li>Dessins des tuiles de Mahjong : game-icons.net, par Lorc, Delapouite et contributeurs (CC BY 3.0).</li><li>Images de profil : Fluent Emoji de Microsoft (MIT).</li><li>Mots français : Dicollecte (MPL 2.0) et an-array-of-french-words (MIT) ; fréquences : FrequencyWords (CC BY-SA 4.0).</li><li>Carte et communes : IGN, france-geojson et geo.api.gouv.fr (Licence Ouverte).</li><li>Vues de rues : Panoramax et ses contributeurs. Photos de lieux : Wikimedia Commons. L’auteur est indiqué sous chaque image.</li></ul>`;
+const CREDITS = `<p>ANIJOS est fait pour la famille par MrChamiks.</p><h3>Éléments libres utilisés</h3><ul><li>Lettres : Fraunces et DM Sans (licence OFL).</li><li>Dessins des tuiles de Mahjong : game-icons.net, par Lorc, Delapouite et contributeurs (CC BY 3.0).</li><li>Images de profil : Fluent Emoji de Microsoft (MIT).</li><li>Mots français : Dicollecte (MPL 2.0) et an-array-of-french-words (MIT) ; fréquences : FrequencyWords (CC BY-SA 4.0).</li><li>Définitions des mots croisés : le Wiktionnaire et ses contributeurs, textes raccourcis (CC BY-SA 4.0).</li><li>Carte et communes : IGN, france-geojson et geo.api.gouv.fr (Licence Ouverte).</li><li>Vues de rues : Panoramax et ses contributeurs. Photos de lieux : Wikimedia Commons. L’auteur est indiqué sous chaque image.</li></ul>`;
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) { if (e.target.id === 'voile') tiroir(false); return; } const d = b.dataset;
   if (d.jeu) { Kit.bruit('carte'); ouvrir(d.jeu); }

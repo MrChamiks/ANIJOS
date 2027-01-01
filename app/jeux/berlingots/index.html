@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Berlingots</title>
+<link rel="stylesheet" href="../../commun/kit.css">
+<style>
+:root{--fond:#d46a97;--fond2:#6b1e46;--barre:#55153a}
+#jeu{display:flex;justify-content:center;align-items:center;gap:2rem;padding:0 1.4rem}
+.cote{width:min(15.5rem,20vw);display:flex;flex-direction:column;gap:1rem}
+#toile{display:block;cursor:pointer;touch-action:none;flex:none}
+.cadre{background:#4a1031b8;border-radius:18px;padding:.9rem 1.1rem 1.1rem;text-align:center;box-shadow:inset 0 2px 8px #0007,0 1px 0 #ffffff22}
+.cadre h2{font:700 1.1rem DM;color:#ffd5e6;margin-bottom:.3rem}
+#coups b{font:700 3.400rem/1 var(--serif);color:#fff;display:block}#coups.peu b{color:#ffda5c;animation:bat .6s ease-in-out infinite alternate}@keyframes bat{to{transform:scale(1.1)}}
+#buts{display:flex;flex-direction:column;gap:.5rem}
+.but{display:flex;align-items:center;gap:.7rem;font:700 1.450rem/1 DM;text-align:left}.but svg,.but i{width:2.700rem;height:2.700rem;flex:none}.but small{display:block;font:400 1rem DM;color:#ffd5e6;margin-top:.15em}.but.ok{color:#a9f2b4}
+.but i{border-radius:9px;background:#a8dcff99;border:3px solid #e5f6ff}
+#etoiles{height:16px;background:#2f0a1f;border-radius:99px;position:relative;margin:1.300rem .4rem .2rem}#etoiles>i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ffe38c,#f0a928);transition:width .3s}#etoiles span{position:absolute;top:50%;translate:-50% -50%;color:#8c5472;line-height:0}#etoiles span.oui{color:#ffe38c;filter:drop-shadow(0 1px 2px #000a)}
+#aides{display:flex;flex-direction:column;gap:.7rem}#aides .btn{justify-content:flex-start;padding:0 .9rem}#aides .btn i{margin-left:auto;font-style:normal;background:#0005;border-radius:99px;padding:.05em .6em}#aides .btn[aria-pressed=true]{background:#fff3d2;color:#55153a}
+.carte-n{display:grid;grid-template-columns:repeat(6,1fr);gap:.55rem;padding:.2rem}.carte-n button{background:#f9dfe9;border:2px solid #d48bad;border-radius:14px;flex-direction:column;gap:.1em;min-height:62px;font:700 1.3rem DM;color:#55153a}.carte-n button:disabled{opacity:.4}.carte-n button.ici{background:#ffe08a;border-color:#b97b12}.carte-n small{color:#c98311;font-size:.95rem;letter-spacing:.05em;min-height:1em}
+.etfin{display:flex;justify-content:center;gap:.5rem;color:#d9cfb8}.etfin .oui{color:#f0a928}
+#jeu>*{position:relative;z-index:1}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div class="cote"><div class="cadre" id="coups"><h2>Coups</h2><b></b></div><div class="cadre"><h2>À faire</h2><div id="buts"></div></div></div><canvas id="toile" aria-label="Plateau de bonbons"></canvas><div class="cote"><div class="cadre"><h2>Points</h2><b id="pts" style="font:700 2rem/1 var(--serif)"></b><div id="etoiles"></div></div><div id="aides"></div></div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="../../commun/friandises.js"></script><script src="niveaux.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>

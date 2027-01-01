@@ -4,6 +4,7 @@
     retour: 'M15 5l-7 7 7 7', livre: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15', son: 'M3 9v6h4l5 4V5L7 9ZM16 8q4 4 0 8M19 5q7 7 0 14', muet: 'M3 9v6h4l5 4V5L7 9ZM16 9l6 6m-6 0 6-6',
     oui: 'M3 12l6 6L21 5', non: 'M5 5l14 14m0-14L5 19', idee: 'M9 17c0-3-4-4-4-8a7 7 0 1114 0c0 4-4 5-4 8ZM10 21h4M12 17v-6', neuf: 'M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5',
     annuler: 'M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12', melanger: 'M3 6h4l10 12h4M3 18h4l3.2-3.8M13.8 9.8 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3', pause: 'M8 5v14M16 5v14', joue: 'M7 4l13 8-13 8Z', plus: 'M12 5v14M5 12h14', moins: 'M5 12h14',
+    marteau: 'M9.500 9.500l6.500-6.500 5 5-6.500 6.500ZM12 12l-9 9M7.500 7.500l2-2',
     oeil: 'M2 12q10-14 20 0-10 14-20 0ZM12 9a3 3 0 1 0 .01 0', image: 'M3 5h18v14H3ZM3 16l5-5 4 4 3-3 6 6M15.5 9h.01', trier: 'M4 6h16M4 12h11M4 18h6', etoile: 'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.500 20.400l1-6.300L3 9.700l6.200-.9Z', loupe: 'M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 21 21', boite: 'M4 9h16v11H4ZM3 5h18v4H3ZM10 13h4', carte: 'M9 4 3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500ZM9 4v13.500M15 6.500V20', fleche: 'M5 12h14M13 6l6 6-6 6'
   };
   const icone = (n, t = 22) => `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="${TRACES[n]}"/></svg>`;

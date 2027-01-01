@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mots Mêlés</title>
+<link rel="stylesheet" href="../../commun/kit.css">
+<style>
+:root{--fond:#c07a2c;--fond2:#5a3009;--barre:#4a2807;--g:min(calc(100vh - var(--haut) - 2.4rem),60vw)}
+#jeu{display:flex;justify-content:center;align-items:center;gap:2.2rem;padding:0 1.4rem}
+#grille{width:var(--g);height:var(--g);flex:none;position:relative;background:#fffaf0;border-radius:16px;padding:calc(var(--g)*.018);box-shadow:0 14px 40px #0008,inset 0 0 0 3px #e2cfa4;cursor:pointer;touch-action:none}
+#lettres{display:grid;grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr);width:100%;height:100%;position:relative;z-index:1;pointer-events:none}
+#lettres span{display:grid;place-items:center;font:700 calc(var(--g)/var(--n)*.56)/1 DM;color:#2b1a0d;min-width:0;min-height:0}
+#lettres .idee{background:#ffd15c;border-radius:50%;box-shadow:0 0 0 3px #b97b12;animation:bat .7s ease-in-out infinite alternate}@keyframes bat{to{transform:scale(1.16)}}
+#traits{position:absolute;inset:calc(var(--g)*.018);width:calc(100% - var(--g)*.036);height:calc(100% - var(--g)*.036)}
+#cote{width:min(27rem,34vw);display:flex;flex-direction:column;gap:1rem;max-height:calc(100% - 2rem)}
+#theme{font:700 1.700rem/1.1 var(--serif)}
+#liste{columns:2;column-gap:1rem;background:#fffaf0;color:#2b1a0d;border-radius:16px;padding:1rem 1.2rem;font-size:min(1.25rem,2.900vh);line-height:1.5;box-shadow:0 8px 24px #0006}
+#liste div{break-inside:avoid;white-space:nowrap}
+#liste .vu{color:#8a7a62;text-decoration:line-through;text-decoration-thickness:2px}
+#liste .idee{color:#a8450a;font-weight:700}
+#bulles{left:62%}
+#jeu>*{position:relative;z-index:1}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div id="grille" aria-label="Grille de lettres"><svg id="traits"></svg><div id="lettres"></div></div><div id="cote"><div id="theme"></div><div id="liste"></div><button class="btn" id="conseil"></button></div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="themes.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>

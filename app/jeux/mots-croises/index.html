@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mots Croisés</title>
+<link rel="stylesheet" href="../../commun/kit.css">
+<style>
+:root{--fond:#7d5a74;--fond2:#33222f;--barre:#33222f}
+#jeu{display:flex;justify-content:center;align-items:center;gap:1.8rem;padding:0 1.2rem}#jeu>*{position:relative;z-index:1}
+#cadre{display:grid;flex:none;cursor:pointer;touch-action:none;user-select:none;background:#33222f;border-radius:14px;box-shadow:0 14px 40px #0008}
+#cadre.croises{padding:4px 8px 8px 4px}#cadre.fleches{padding:6px}
+#cadre>div{position:relative;display:grid;place-items:center;min-width:0;min-height:0}
+.rang{color:#e9d6e3;font:700 calc(var(--c)*.28)/1 DM}
+.l{background:#fffdf4;border:1px solid #b6a4b1;color:#26181f;font:700 calc(var(--c)*.6)/1 DM}
+.l.mot{background:#dcecff}.l.ici{background:#ffd15c;box-shadow:inset 0 0 0 3px #b97b12}.l.faux{color:#c9241c}.l.faux::after{content:"";position:absolute;inset:12%;border-bottom:3px solid #c9241c}.l.aide{color:#12705a}.l.juste{animation:juste .7s}@keyframes juste{40%{background:#9be0ae}}
+#cadre>.d{background:#f3dfae;border:1px solid #a98d52;color:#33222f;place-items:stretch}
+#cadre>.d.vide{background:#e2c98d repeating-linear-gradient(45deg,#0000 0 6px,#c9a95f55 6px 12px)}
+.d p{margin:0;display:grid;place-items:center;text-align:center;padding:1px 3px;line-height:1.040;font-family:DM;font-weight:700;min-height:0;min-width:0;position:relative;overflow-wrap:anywhere}
+.d p+p{border-top:1.500px solid #a98d52}.d p.actif{background:#ffc53d}
+.d i{position:absolute;z-index:3;width:0;height:0;border:calc(var(--c)*.075) solid #0000}.d i.h{left:100%;border-left-color:#8a3b12;margin-left:1px}.d i.v{top:100%;border-top-color:#8a3b12;margin-top:1px;left:50%;translate:-50%}
+#cote{display:flex;flex-direction:column;gap:.9rem;height:calc(100% - 1.8rem);min-width:0}.fleches+#cote{width:min(21rem,25vw);justify-content:center}.croises+#cote{flex:1;max-width:46rem}
+#question{background:#fffdf4;color:#26181f;border-radius:16px;padding:.9rem 1.2rem 1rem;box-shadow:0 8px 24px #0006;min-height:7.600rem}
+#question small{color:#7d4a6c;font:700 1.050rem DM}#question b{display:block;font:700 1.650rem/1.18 var(--serif);margin-top:.25rem;text-wrap:balance}
+.fleches+#cote #question{min-height:13rem}
+#listes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}.fleches+#cote #listes{display:none}
+.liste{background:#2a1a26cc;border-radius:16px;overflow:auto;padding:.8rem .5rem .8rem .9rem;scrollbar-color:#a98aa0 #0000}.liste h2{font:700 1.150rem DM;color:#f0d9e8;margin-bottom:.3rem}
+.liste button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.200rem 1fr;width:100%;cursor:pointer;padding:.3rem .4rem;border-radius:9px;font:400 1.120rem/1.25 DM}.liste button:hover{background:#ffffff1c}.liste button.actif{background:#ffd15c;color:#26181f}.liste button.plein{opacity:.55}.liste button:focus-visible{outline:3px solid #ffd15c}.liste em{font:700 1.050rem DM;color:#ffd15c}.liste .actif em{color:#7a4b00}
+#aides{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.fleches+#cote #aides{grid-template-columns:1fr}
+#bulles{top:calc(var(--haut) + .7rem);bottom:auto;left:76%}
+#attente{position:absolute!important;inset:0;display:grid;place-items:center;font:700 2rem var(--serif);background:#33222f99;z-index:5!important}
+</style></head>
+<body><header id="barre"></header><main id="jeu" class="feutre"><div id="cadre" aria-label="Grille"></div><div id="cote"><div id="question"><small></small><b></b></div><div id="listes"></div><div id="aides"></div></div><div id="attente" hidden>Je prépare votre grille…</div></main>
+<script src="../../commun/pont.js"></script><script src="../../commun/kit.js"></script><script src="definitions.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>

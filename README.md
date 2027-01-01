@@ -1,8 +1,8 @@
 # ANIJOS
 
-La boîte à jeux de la famille : dix jeux dans une seule application pour Windows et Linux, en français, sans publicité et sans compte.
+La boîte à jeux de la famille : quinze jeux dans une seule application pour Windows et Linux, en français, sans publicité et sans compte.
 
-La Belote, Mahjong, Mot Compte Triple, Rami des Nombres, Dominos, Atelier Puzzle, La France à la Carte, Black Jack, Pluie de Blocs, Casse-Briques.
+La Belote, Mahjong, Mot Compte Triple, Rami des Nombres, Dominos, Atelier Puzzle, La France à la Carte, Black Jack, Pluie de Blocs, Casse-Briques, Sudoku, Mots Mêlés, Mots Croisés et fléchés, Berlingots, Salade de Fruits.
 
 ## Installer
 
@@ -35,7 +35,7 @@ GitHub fabrique l'installateur et le met en ligne. Les ordinateurs de la famille
 | `npm install` | récupère les outils dans le dossier du projet |
 | `npm run dev` | ouvre la boîte sur http://localhost:5250 |
 | `npm start` | ouvre l'application |
-| `npm test` | vérifie les règles (rami, lettres) |
+| `npm test` | vérifie les règles et les générateurs de grilles |
 | `npm run parties` | joue chaque jeu à la souris dans l'application |
 | `npm run installateur` | fabrique l'installateur Windows dans `dist/` |
 
