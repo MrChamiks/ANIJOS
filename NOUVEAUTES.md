@@ -2,6 +2,10 @@
 
 Le texte placé sous un numéro de version s'affiche dans ANIJOS au moment de la mise à jour.
 
+## 1.0.3
+
+La Belote : à l'atout, le 10 est maintenant plus fort que le roi et la dame, comme dans la vraie règle.
+
 ## 1.0.2
 
 Linux : ANIJOS existe aussi en paquet .deb pour Ubuntu, et la boîte ne se ferme plus toute seule sur un petit écran ou avec un affichage agrandi.

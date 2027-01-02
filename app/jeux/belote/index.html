@@ -296,7 +296,7 @@ function deal(intro=false,again=false){
  Object.assign(g,{round:g.round+(again?0:1),first,hands,deck,up,trump:-1,taker:-1,
   turn:first,legacyCycle:false,lastPass:null,passes:0,phase:'bid',trick:[],last:[],wins:[0,0],earned:[0,0],bel:-1,call:'',played:[],result:null});
 }
-function strength(c){return s(c)===g.trump?[0,1,6,7,3,4,2,5][r(c)]:r(c)}
+function strength(c){return s(c)===g.trump?[0,1,6,7,2,3,4,5][r(c)]:r(c)}
 function value(c){return points[+(s(c)===g.trump)][r(c)]}
 function ordered(hand){
  return hand.slice().sort((a,b)=>s(a)===s(b)?strength(b)-strength(a):s(a)===g.trump?-1:s(b)===g.trump?1:s(a)-s(b));
